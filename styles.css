@@ -1698,6 +1698,156 @@ ol {
   height: 1.25rem;
 }
 
+/* Kontaktformular: schwebt auf Karbon über der abgedunkelten Seite */
+.about__contact {
+  margin-top: var(--space-lg);
+}
+
+/* Solange der Dialog offen ist, scrollt die Seite dahinter nicht mit */
+body:has(.contact[open]) {
+  overflow: hidden;
+}
+
+.contact {
+  width: min(36rem, 100% - 2 * var(--container-padding));
+  max-height: calc(100dvh - 2 * var(--space-md));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.contact::backdrop {
+  background-color: rgb(7 9 10 / 0.8);
+}
+
+.contact__inner {
+  padding: clamp(var(--space-lg), 4vw, var(--space-xl));
+}
+
+.contact__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.contact__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  font-stretch: 112%;
+}
+
+.contact__close {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.contact__close:hover {
+  border-color: var(--color-border);
+  color: var(--color-accent);
+}
+
+.contact__close-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.contact__intro {
+  max-width: 32rem;
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
+.contact__form {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.contact__actions {
+  margin-top: var(--space-xs);
+}
+
+/* Formularfelder: Haarlinie auf Zeichenschwarz wie die Fahrerauswahl, 16px gegen den Zoom auf iOS */
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  font: inherit;
+  color: var(--color-text);
+  transition: border-color var(--transition);
+}
+
+.field__input:hover {
+  border-color: var(--color-text-faint);
+}
+
+.field__input--area {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+select.field__input {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact[open] {
+    animation: contact-in 300ms var(--ease-out);
+  }
+
+  .contact[open]::backdrop {
+    animation: contact-fade 300ms ease-out;
+  }
+}
+
+@keyframes contact-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes contact-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
