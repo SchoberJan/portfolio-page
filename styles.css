@@ -15,6 +15,8 @@
   --color-accent-soft: rgb(39 244 210 / 0.12);
   --color-on-accent: #04110e;
   --color-blueprint: #66727a;
+  /* Nur für Fehler im Formular, Kontrast auf Karbon über 7:1 */
+  --color-danger: #ff8a80;
   --blueprint: url("./images/blueprint.svg") 72% center / cover no-repeat;
   --blueprint-opacity: 0.11;
   /* Diagrammfarben: Helligkeit trennt die Reihen auch bei Farbenblindheit, Kontrast mindestens 3:1 */
@@ -1823,6 +1825,15 @@ body:has(.contact[open]) {
 
 select.field__input {
   cursor: pointer;
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.field__error {
+  font-size: var(--fs-sm);
+  color: var(--color-danger);
 }
 
 @media (prefers-reduced-motion: no-preference) {
