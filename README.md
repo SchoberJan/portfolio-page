@@ -17,6 +17,8 @@ https://schoberjan.github.io/portfolio-page/
 | `js/f1-chart.js` | Punktediagramm mit D3.js und Teamduell |
 | `js/f1-telemetry.js` | Live-Daten im Startbereich |
 | `js/car-explorer.js` | Klickbares F1-Auto bei «Über mich» |
+| `js/contact.js` | Kontaktformular im Dialog mit Fehlern am Feld |
+| `js/contact-validation.js` | Prüfregeln des Kontaktformulars, ohne DOM und darum testbar |
 | `js/header.js`, `js/navigation.js`, `js/scroll-spy.js`, `js/footer.js` | Kopfzeile, Menü, aktiver Abschnitt, Jahreszahl |
 
 ## Daten
@@ -36,6 +38,14 @@ https://schoberjan.github.io/portfolio-page/
 **Wartezeit:** Das Diagramm braucht fünf Datensätze. Fünf Startlichter zeigen den echten Fortschritt: Jeder angekommene Datensatz schaltet ein Licht ein, das nächste pulsiert, und wenn alle ausgehen, erscheint das Diagramm. Dauert es wegen einer Sperre der API länger, sagt ein Hinweis das nach fünf Sekunden.
 
 **Offen:** Nach dem letzten Rennen von 2026 am 6. Dezember gibt es keinen Countdown mehr, bis die API den Kalender 2027 liefert. Am 7. November 2026 lieferte sie für 2027 noch keine Rennen, obwohl der offizielle Kalender bereits veröffentlicht war.
+
+## Kontaktformular
+
+Der Button «Kontaktiere mich» bei «Über mich» und das Brief-Symbol neben LinkedIn öffnen das Formular als nativen `<dialog>` im Vordergrund. Er hält den Tastaturfokus im Formular, schliesst mit Escape, dem Kreuz oder einem Klick daneben und gibt den Fokus an den Button zurück.
+
+- **Prüfung:** Name mit mindestens 2 Zeichen, eine E-Mail-Adresse mit @ und Endung, ein gewähltes Anliegen und eine Nachricht mit 20 bis 1000 Zeichen. Leerzeichen allein zählen nicht.
+- **Fehlermeldungen:** Ein Feld meldet sich erst, wenn man es verlässt oder absendet, danach prüft es beim Tippen weiter. Beim Absenden springt der Fokus ins erste fehlerhafte Feld; Screenreader lesen die Meldung über `aria-describedby` vor.
+- **Kein Versand:** Die Seite ist statisch und hat keinen Server. Nach dem Absenden bestätigt sie die vollständigen Angaben und verweist für eine Antwort auf LinkedIn, statt einen Versand vorzutäuschen.
 
 ## Warum ohne Authentifizierung
 
