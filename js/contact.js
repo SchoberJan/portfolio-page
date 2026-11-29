@@ -1,9 +1,12 @@
 import { validateContact } from "./contact-validation.js";
 
+// Dauer des nachgestellten Versands
+const SEND_MS = 900;
+
 /**
  * Kontaktformular im Vordergrund: Der native <dialog> hält den Fokus im Formular,
  * schliesst mit Escape und gibt den Fokus danach an den Button zurück.
- * Die Seite ist statisch: Das Formular prüft die Angaben, verschickt aber nichts.
+ * Die Seite ist statisch und hat keinen Server: Der Versand wird nur nachgestellt.
  */
 export function initContact() {
   const dialog = document.querySelector("[data-contact]");
@@ -18,7 +21,19 @@ export function initContact() {
   const intro = dialog.querySelector("[data-contact-intro]");
   const done = dialog.querySelector("[data-contact-done]");
   const doneTitle = dialog.querySelector("[data-contact-done-title]");
+  const doneText = dialog.querySelector("[data-contact-done-text]");
   const messageField = form.elements.message;
+  const submit = form.querySelector("[data-contact-submit]");
+  const submitLabel = submit.textContent.trim();
+  let sending;
+
+  // aria-disabled statt disabled: Ein gesperrter Button verlöre den Fokus an die Seite dahinter
+  const stopSending = () => {
+    clearTimeout(sending);
+    sending = undefined;
+    submit.removeAttribute("aria-disabled");
+    submit.textContent = submitLabel;
+  };
 
   const showErrors = () => {
     const errors = validateContact(Object.fromEntries(new FormData(form)));
@@ -47,6 +62,7 @@ export function initContact() {
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (sending) return;
     submitted = true;
     const errors = showErrors();
     const firstInvalid = fields.find((field) => errors[field.name]);
@@ -55,15 +71,23 @@ export function initContact() {
       return;
     }
     const [firstName] = form.elements.name.value.trim().split(/\s+/);
-    doneTitle.textContent = `Danke, ${firstName}`;
-    form.hidden = true;
-    intro.hidden = true;
-    done.hidden = false;
-    doneTitle.focus();
+    // Wie beim echten Versand: kurz warten, dann bestätigen
+    submit.setAttribute("aria-disabled", "true");
+    submit.textContent = "Wird gesendet …";
+    sending = setTimeout(() => {
+      stopSending();
+      doneText.textContent = `Danke, ${firstName[0].toUpperCase()}${firstName.slice(1)}. Ich melde mich in den nächsten Tagen bei dir.`;
+      form.hidden = true;
+      intro.hidden = true;
+      done.hidden = false;
+      doneTitle.focus();
+    }, SEND_MS);
   });
 
   // Nach der Bestätigung beginnt das Formular beim nächsten Öffnen leer; offene Entwürfe bleiben stehen
   dialog.addEventListener("close", () => {
+    // Geschlossen, während gesendet wird: abbrechen, der Entwurf bleibt
+    stopSending();
     if (done.hidden) return;
     form.reset();
     touched.clear();

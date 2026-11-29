@@ -472,8 +472,8 @@
             </button>
           </div>
           <p class="contact__intro" data-contact-intro>
-            Schreib mir zu Jobs, Projekten oder Rollhockey. Das Formular prüft
-            deine Angaben, verschickt aber keine E-Mail.
+            Schreib mir zu Jobs, Projekten oder Rollhockey. Ich melde mich so
+            schnell wie möglich.
           </p>
 
           <form class="contact__form" novalidate data-contact-form>
@@ -559,7 +559,11 @@
               ></p>
             </div>
             <div class="contact__actions">
-              <button class="button button--primary" type="submit">
+              <button
+                class="button button--primary"
+                type="submit"
+                data-contact-submit
+              >
                 Absenden
               </button>
             </div>
@@ -567,23 +571,15 @@
 
           <div class="contact__done" data-contact-done hidden>
             <h3 class="contact__done-title" tabindex="-1" data-contact-done-title>
-              Danke
+              Nachricht gesendet
             </h3>
-            <p class="contact__intro">
-              Deine Angaben sind vollständig. Diese Seite ist statisch und
-              verschickt keine E-Mail; für eine Antwort schreib mir am besten
-              auf LinkedIn.
-            </p>
+            <p class="contact__intro" data-contact-done-text></p>
             <div class="contact__actions">
-              <a
+              <button
                 class="button button--primary"
-                href="https://www.linkedin.com/in/jan-schober2002/"
-                target="_blank"
-                rel="noopener noreferrer"
+                type="button"
+                data-contact-close
               >
-                Zu LinkedIn
-              </a>
-              <button class="button button--quiet" type="button" data-contact-close>
                 Schliessen
               </button>
             </div>

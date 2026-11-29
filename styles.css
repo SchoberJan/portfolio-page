@@ -210,25 +210,14 @@ ol {
   background-color: var(--color-accent-hover);
 }
 
-/* Zweite Handlung neben einem primären Button: nur Haarlinie */
-.button--quiet {
-  border: 1px solid var(--color-border);
-  background: none;
-  color: var(--color-text);
-  cursor: pointer;
-  transition:
-    border-color var(--transition),
-    color var(--transition),
-    transform var(--transition);
-}
-
-.button--quiet:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+/* Während des Sendens: Button gedämpft und ohne Anheben */
+.button[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .button:hover {
+  .button:hover:not([aria-disabled="true"]) {
     transform: translateY(-2px);
   }
 }

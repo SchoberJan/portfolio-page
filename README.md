@@ -45,7 +45,7 @@ Der Button «Kontaktiere mich» bei «Über mich» und das Brief-Symbol neben Li
 
 - **Prüfung:** Name mit mindestens 2 Zeichen, eine E-Mail-Adresse mit @ und Endung, ein gewähltes Anliegen und eine Nachricht mit 20 bis 1000 Zeichen. Leerzeichen allein zählen nicht.
 - **Fehlermeldungen:** Ein Feld meldet sich erst, wenn man es verlässt oder absendet, danach prüft es beim Tippen weiter. Beim Absenden springt der Fokus ins erste fehlerhafte Feld; Screenreader lesen die Meldung über `aria-describedby` vor.
-- **Kein Versand:** Die Seite ist statisch und hat keinen Server. Nach dem Absenden bestätigt sie die vollständigen Angaben und verweist für eine Antwort auf LinkedIn, statt einen Versand vorzutäuschen.
+- **Nachgestellter Versand:** Die Seite ist statisch und hat keinen Server, darum geht keine E-Mail raus. Nach dem Absenden zeigt der Button kurz «Wird gesendet …», danach bestätigt der Dialog die Nachricht wie ein echtes Formular. Für einen echten Versand liesse sich ein Dienst wie Web3Forms per `fetch` anbinden.
 
 ## Warum ohne Authentifizierung
 
