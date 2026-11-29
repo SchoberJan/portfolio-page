@@ -14,6 +14,8 @@ export function initContact() {
   // Ein Feld meldet Fehler erst, wenn man es verlassen oder das Formular abgeschickt hat
   const touched = new Set();
   let submitted = false;
+  const count = form.querySelector("[data-contact-count]");
+  const messageField = form.elements.message;
 
   const showErrors = () => {
     const errors = validateContact(Object.fromEntries(new FormData(form)));
@@ -32,7 +34,14 @@ export function initContact() {
     touched.add(event.target.name);
     showErrors();
   });
-  form.addEventListener("input", showErrors);
+  form.addEventListener("input", () => {
+    count.textContent = messageField.value.length;
+    showErrors();
+  });
+  // Das Zurücksetzen löst kein input aus
+  form.addEventListener("reset", () => {
+    count.textContent = 0;
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     submitted = true;

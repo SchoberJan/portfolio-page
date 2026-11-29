@@ -1831,6 +1831,12 @@ select.field__input {
   border-color: var(--color-danger);
 }
 
+.field__hint {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
 .field__error {
   font-size: var(--fs-sm);
   color: var(--color-danger);

@@ -527,8 +527,12 @@
                 rows="6"
                 maxlength="1000"
                 required
-                aria-describedby="contact-message-error"
+                aria-describedby="contact-message-hint contact-message-error"
               ></textarea>
+              <p class="field__hint" id="contact-message-hint">
+                <span data-contact-count>0</span> von 1000 Zeichen, mindestens
+                20
+              </p>
               <p
                 class="field__error"
                 id="contact-message-error"
