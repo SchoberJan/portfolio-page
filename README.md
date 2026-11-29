@@ -1,65 +1,64 @@
 # Portfolio Jan Schober
 
-Persönliche Portfolio-Seite mit reinem HTML, CSS und JavaScript, öffentlich auf GitHub Pages:
+Meine persönliche Portfolio-Seite für das Modul EWEB an der BFH, gebaut mit reinem HTML, CSS und JavaScript, ohne Framework. Sie läuft auf GitHub Pages:
 https://schoberjan.github.io/portfolio-page/
+
+Ich spiele Rollhockey in der Schweizer Nationalmannschaft und arbeite beruflich mit Daten und Power BI. Die Formel 1 verbindet beides, deshalb hat die Seite einen technischen F1-Look: einen Bauplan im Hintergrund, ein klickbares Auto bei «Über mich» und echte Renndaten der laufenden Saison.
 
 ## Aufbau
 
-| Datei | Aufgabe |
+`index.html` enthält den Inhalt, `styles.css` das Design mit Farben, Schriften und Abständen als Custom Properties. Das JavaScript ist in Module unter `js/` aufgeteilt, `main.js` startet sie alle.
+
+| Datei | Wofür |
 | --- | --- |
-| `index.html` | Inhalt und Struktur der Seite |
-| `styles.css` | Design-System als Custom Properties, Layout mobile-first |
-| `js/main.js` | Einstieg, startet alle Module |
-| `js/f1-api.js` | Zugriff auf die F1-API mit Caching und Pagination |
-| `js/f1-season.js` | Auswahl zwischen laufender und letzter Saison |
+| `js/f1-api.js` | Abfragen an die F1-API, mit Cache und Pagination |
+| `js/f1-season.js` | Wechsel zwischen laufender und letzter Saison |
 | `js/f1-countdown.js` | Rennkalender, Countdown und Podium |
 | `js/circuit-map.js` | Streckenform des gewählten Rennens |
 | `js/f1-chart.js` | Punktediagramm mit D3.js und Teamduell |
 | `js/f1-telemetry.js` | Live-Daten im Startbereich |
-| `js/car-explorer.js` | Klickbares F1-Auto bei «Über mich» |
-| `js/contact.js` | Kontaktformular im Dialog mit Fehlern am Feld |
-| `js/contact-validation.js` | Prüfregeln des Kontaktformulars, ohne DOM und darum testbar |
+| `js/car-explorer.js` | Das klickbare Auto bei «Über mich» |
+| `js/contact.js` | Kontaktformular im Dialog |
+| `js/contact-validation.js` | Prüfregeln fürs Kontaktformular |
 | `js/header.js`, `js/navigation.js`, `js/scroll-spy.js`, `js/footer.js` | Kopfzeile, Menü, aktiver Abschnitt, Jahreszahl |
 
-## Daten
+## Die F1-Daten
 
-- **Quelle:** [Jolpica-F1-API](https://api.jolpi.ca/ergast/f1), Streckenformen aus [f1-circuits](https://github.com/bacinger/f1-circuits).
-- **Datenkombination:** Das Diagramm führt Wertung, Rennkalender, Rennergebnisse, Sprints und Qualifying zusammen.
-- **Caching:** Antworten liegen mit Zeitstempel im `localStorage`, die laufende Saison eine Stunde, die abgeschlossene eine Woche. Fällt die API aus, dient ein abgelaufener Eintrag als Ersatz.
-- **Pagination:** Lange Ergebnislisten werden über `limit` und `offset` seitenweise geladen.
-- **Rate-Limit:** Höchstens 4 Anfragen in 1,2 Sekunden, gleichzeitige gleiche Anfragen werden zusammengelegt. Lehnt die API eine Anfrage ab (Status 429, Sperre von rund 10 Sekunden), pausieren alle Anfragen 12 Sekunden und die abgelehnte wird bis zu zweimal wiederholt.
+Die Daten kommen von der [Jolpica-F1-API](https://api.jolpi.ca/ergast/f1), die Streckenformen aus [f1-circuits](https://github.com/bacinger/f1-circuits). Für das Punktediagramm hole ich Wertung, Rennkalender, Rennergebnisse, Sprints und Qualifying und setze sie zusammen. Die Ergebnisse einer ganzen Saison passen nicht in eine Antwort, deshalb lade ich sie seitenweise über `limit` und `offset`.
+
+Damit nicht jeder Besuch die API neu abfragt, speichere ich die Antworten im `localStorage`: die laufende Saison für eine Stunde, eine abgeschlossene für eine Woche. Ist die API einmal nicht erreichbar, zeigt die Seite die zuletzt gespeicherten Daten.
+
+Die API erlaubt nur wenige Anfragen pro Sekunde und sperrt danach etwa zehn Sekunden. Deshalb schickt die Seite höchstens vier Anfragen in 1,2 Sekunden ab. Wird trotzdem eine abgelehnt, wartet sie zwölf Sekunden und versucht es noch zweimal.
 
 ## Saisonwechsel
 
-**Problem:** Die API führt die laufende Saison unter `current`. Wann dieser Wert auf das neue Jahr wechselt, gibt sie nicht bekannt. Sobald das passiert, gibt es noch keine Ergebnisse: Das Diagramm wäre leer, und die abgeschlossene Saison wäre auf der Seite nicht mehr zu sehen.
+Die API nennt die laufende Saison einfach `current`. Wann das auf 2027 umspringt, verrät sie nicht, und ab dann gäbe es auf der Seite plötzlich keine Ergebnisse mehr. 2026 wäre einfach weg.
 
-**Lösung:** Eine Auswahl neben dem Titel «Formel 1» schaltet Rennkalender und Diagramm zwischen der laufenden und der letzten Saison um. Die letzte Saison berechnet die Seite aus dem Jahr, das `current` meldet. Wechselt die API auf 2027, stehen ohne Änderung am Code 2027 und 2026 zur Auswahl. Der Live-Streifen im Startbereich zeigt immer die laufende Saison. Die Daten der letzten Saison werden erst geladen, wenn sie gewählt wird; das schont das Rate-Limit.
+Darum kann man neben «Formel 1» zwischen der laufenden und der letzten Saison wechseln. Das Jahr der letzten Saison rechne ich aus `current` aus, der Wechsel auf 2027 klappt also ohne Anpassung am Code. Die alte Saison wird erst geladen, wenn man sie anklickt.
 
-**Wartezeit:** Das Diagramm braucht fünf Datensätze. Fünf Startlichter zeigen den echten Fortschritt: Jeder angekommene Datensatz schaltet ein Licht ein, das nächste pulsiert, und wenn alle ausgehen, erscheint das Diagramm. Dauert es wegen einer Sperre der API länger, sagt ein Hinweis das nach fünf Sekunden.
+Bis alle Daten fürs Diagramm da sind, kann es ein paar Sekunden dauern. Solange zeigen fünf Startlichter, wie weit es ist: Für jeden angekommenen Datensatz geht ein Licht an.
 
-**Offen:** Nach dem letzten Rennen von 2026 am 6. Dezember gibt es keinen Countdown mehr, bis die API den Kalender 2027 liefert. Am 7. November 2026 lieferte sie für 2027 noch keine Rennen, obwohl der offizielle Kalender bereits veröffentlicht war.
+Noch offen: Nach dem Saisonfinale am 6. Dezember gibt es keinen Countdown mehr, bis die API den Kalender 2027 liefert. Anfang November hatte sie dafür noch keine Rennen.
 
 ## Kontaktformular
 
-Der Button «Kontaktiere mich» bei «Über mich» und das Brief-Symbol neben LinkedIn öffnen das Formular als nativen `<dialog>` im Vordergrund. Er hält den Tastaturfokus im Formular, schliesst mit Escape, dem Kreuz oder einem Klick daneben und gibt den Fokus an den Button zurück.
+Über «Kontaktiere mich» oder das Brief-Symbol neben LinkedIn öffnet sich das Formular als Dialog. Die Eingaben prüfe ich selbst: Name, eine gültige E-Mail-Adresse, ein Anliegen und eine Nachricht mit 20 bis 1000 Zeichen. Fehler erscheinen direkt beim Feld, sobald man es verlässt oder abschickt.
 
-- **Prüfung:** Name mit mindestens 2 Zeichen, eine E-Mail-Adresse mit @ und Endung, ein gewähltes Anliegen und eine Nachricht mit 20 bis 1000 Zeichen. Leerzeichen allein zählen nicht.
-- **Fehlermeldungen:** Ein Feld meldet sich erst, wenn man es verlässt oder absendet, danach prüft es beim Tippen weiter. Beim Absenden springt der Fokus ins erste fehlerhafte Feld; Screenreader lesen die Meldung über `aria-describedby` vor.
-- **Nachgestellter Versand:** Die Seite ist statisch und hat keinen Server, darum geht keine E-Mail raus. Nach dem Absenden zeigt der Button kurz «Wird gesendet …», danach bestätigt der Dialog die Nachricht wie ein echtes Formular. Für einen echten Versand liesse sich ein Dienst wie Web3Forms per `fetch` anbinden.
+Die Seite ist statisch und hat keinen Server, deshalb geht keine E-Mail raus. Das Formular zeigt nach dem Absenden kurz «Wird gesendet …» und dann eine Bestätigung. Für einen echten Versand könnte man später einen Dienst wie Web3Forms anbinden.
 
-## Warum ohne Authentifizierung
+## Warum ohne Login oder API-Schlüssel
 
-Die Seite verzichtet bewusst auf Authentifizierung. Die F1-API ist öffentlich und verlangt keinen Schlüssel, und die Seite speichert keine Daten von Besuchern. Zudem läuft sie als statische Seite ohne Server: Jeder Schlüssel im Code wäre im öffentlichen Repository für alle lesbar.
+Die F1-API ist öffentlich und braucht keinen Schlüssel, und die Seite speichert nichts über ihre Besucher. Ein Schlüssel im Code wäre im öffentlichen Repository sowieso für alle lesbar. Deshalb habe ich bewusst auf Authentifizierung verzichtet.
 
-## Lokal starten und testen
+## Lokal ausprobieren
 
-Die Seite braucht wegen der ES-Module einen lokalen Webserver, zum Beispiel:
+Wegen der ES-Module braucht die Seite einen lokalen Webserver, zum Beispiel:
 
 ```bash
 npx serve .
 ```
 
-Tests:
+Die Tests laufen mit:
 
 ```bash
 node --test "js/*.test.js"
