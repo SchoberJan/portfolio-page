@@ -1701,7 +1701,10 @@ ol {
   height: 3rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+  /* Auch als <button> wie der Link: ohne Fläche des Browsers */
+  background: none;
   color: var(--color-text);
+  cursor: pointer;
   transition:
     border-color var(--transition),
     color var(--transition);
