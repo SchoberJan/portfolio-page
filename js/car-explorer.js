@@ -156,7 +156,8 @@ export function initCarExplorer() {
     if (current) root.querySelector(".car-explorer__panels").scrollIntoView({ block: "nearest" });
   });
 
-  root.addEventListener("keydown", (event) => {
+  // An der ganzen Seite: nach einem Klick auf die Karosserie oder in Safari liegt der Fokus nicht im Auto
+  document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !current) return;
     const hotspot = hotspots.find((button) => button.dataset.part === current);
     select(null);
