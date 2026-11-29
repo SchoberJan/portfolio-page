@@ -453,7 +453,7 @@
               </svg>
             </button>
           </div>
-          <p class="contact__intro">
+          <p class="contact__intro" data-contact-intro>
             Schreib mir zu Jobs, Projekten oder Rollhockey. Das Formular prüft
             deine Angaben, verschickt aber keine E-Mail.
           </p>
@@ -546,6 +546,30 @@
               </button>
             </div>
           </form>
+
+          <div class="contact__done" data-contact-done hidden>
+            <h3 class="contact__done-title" tabindex="-1" data-contact-done-title>
+              Danke
+            </h3>
+            <p class="contact__intro">
+              Deine Angaben sind vollständig. Diese Seite ist statisch und
+              verschickt keine E-Mail; für eine Antwort schreib mir am besten
+              auf LinkedIn.
+            </p>
+            <div class="contact__actions">
+              <a
+                class="button button--primary"
+                href="https://www.linkedin.com/in/jan-schober2002/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Zu LinkedIn
+              </a>
+              <button class="button button--quiet" type="button" data-contact-close>
+                Schliessen
+              </button>
+            </div>
+          </div>
         </div>
       </dialog>
 

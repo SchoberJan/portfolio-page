@@ -210,6 +210,23 @@ ol {
   background-color: var(--color-accent-hover);
 }
 
+/* Zweite Handlung neben einem primären Button: nur Haarlinie */
+.button--quiet {
+  border: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.button--quiet:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .button:hover {
     transform: translateY(-2px);
@@ -1788,7 +1805,25 @@ body:has(.contact[open]) {
 }
 
 .contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   margin-top: var(--space-xs);
+}
+
+.contact__done {
+  margin-top: var(--space-lg);
+}
+
+.contact__done-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  font-stretch: 112%;
+  color: var(--color-accent);
+}
+
+.contact__done .contact__actions {
+  margin-top: var(--space-lg);
 }
 
 /* Formularfelder: Haarlinie auf Zeichenschwarz wie die Fahrerauswahl, 16px gegen den Zoom auf iOS */

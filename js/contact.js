@@ -15,6 +15,9 @@ export function initContact() {
   const touched = new Set();
   let submitted = false;
   const count = form.querySelector("[data-contact-count]");
+  const intro = dialog.querySelector("[data-contact-intro]");
+  const done = dialog.querySelector("[data-contact-done]");
+  const doneTitle = dialog.querySelector("[data-contact-done-title]");
   const messageField = form.elements.message;
 
   const showErrors = () => {
@@ -51,11 +54,24 @@ export function initContact() {
       firstInvalid.focus();
       return;
     }
+    const [firstName] = form.elements.name.value.trim().split(/\s+/);
+    doneTitle.textContent = `Danke, ${firstName}`;
+    form.hidden = true;
+    intro.hidden = true;
+    done.hidden = false;
+    doneTitle.focus();
+  });
+
+  // Nach der Bestätigung beginnt das Formular beim nächsten Öffnen leer; offene Entwürfe bleiben stehen
+  dialog.addEventListener("close", () => {
+    if (done.hidden) return;
     form.reset();
     touched.clear();
     submitted = false;
     showErrors();
-    dialog.close();
+    form.hidden = false;
+    intro.hidden = false;
+    done.hidden = true;
   });
 
   for (const opener of document.querySelectorAll("[data-contact-open]")) {
