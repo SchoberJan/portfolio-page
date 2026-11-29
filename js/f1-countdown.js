@@ -23,7 +23,7 @@ const formatShortDate = (date) => `${format(date, { day: "2-digit" })} ${formatM
 const formatTime = (date) => format(date, { hour: "2-digit", minute: "2-digit" });
 const formatLongDate = (date, options = {}) =>
   format(date, { weekday: "long", day: "numeric", month: "long", ...options });
-const pad = (value) => String(value).padStart(2, "0");
+export const pad = (value) => String(value).padStart(2, "0");
 export const isFinished = (race) => toDate(race).getTime() + RACE_DURATION_MS < Date.now();
 
 function createElement(tag, className, text = "") {
@@ -174,7 +174,8 @@ export function initF1Countdown() {
       if (!next) {
         field("label").textContent = "Das Rennen läuft";
         field("start").textContent = "";
-        clearInterval(timer);
+        // Nach dem Rennen wechselt die Anzeige von selbst zum Ergebnis
+        if (isFinished(races[selected])) showRace();
         return;
       }
 

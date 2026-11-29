@@ -1,10 +1,8 @@
 import { getDriverStandings, getSeasonRaces } from "./f1-api.js";
-import { isFinished, toDate } from "./f1-countdown.js";
+import { isFinished, pad, toDate } from "./f1-countdown.js";
 
 const UPDATE_INTERVAL_MS = 60 * 1000;
 const NO_DATA = "Gerade keine Daten";
-
-const pad = (value) => String(value).padStart(2, "0");
 
 /** Restzeit in Tagen, Stunden und Minuten wie im Rennkalender, z. B. „03 Tage 04 Std 12 Min“. */
 export function formatRemaining(milliseconds) {
@@ -29,12 +27,19 @@ async function showNextRace(raceField, countdownField) {
   }
   raceField.textContent = next.raceName;
 
+  let timer;
   const update = () => {
+    // Nach dem Rennen von selbst weiter zum nächsten, auch wenn der Tab offen bleibt
+    if (isFinished(next)) {
+      clearInterval(timer);
+      showNextRace(raceField, countdownField);
+      return;
+    }
     const remaining = toDate(next) - Date.now();
     countdownField.textContent = remaining > 0 ? formatRemaining(remaining) : "Rennen läuft";
   };
   update();
-  setInterval(update, UPDATE_INTERVAL_MS);
+  timer = setInterval(update, UPDATE_INTERVAL_MS);
 }
 
 async function showLeader(leaderField) {
