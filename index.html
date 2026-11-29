@@ -128,6 +128,13 @@
               Spitzensport und Daten: In beiden Welten gewinnt, wer misst,
               versteht und sich verbessert, genau wie in der Formel 1.
             </p>
+            <button
+              class="button button--primary about__contact"
+              type="button"
+              data-contact-open
+            >
+              Kontaktiere mich
+            </button>
           </div>
 
           <div class="car-explorer__view">
@@ -425,6 +432,90 @@
           </div>
         </div>
       </section>
+
+      <dialog class="contact" aria-labelledby="contact-title" data-contact>
+        <div class="contact__inner">
+          <div class="contact__header">
+            <h2 class="contact__title" id="contact-title">Kontakt</h2>
+            <button
+              class="contact__close"
+              type="button"
+              aria-label="Kontaktformular schliessen"
+              data-contact-close
+            >
+              <svg
+                class="contact__close-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M6 6L18 18M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <p class="contact__intro">
+            Schreib mir zu Jobs, Projekten oder Rollhockey. Das Formular prüft
+            deine Angaben, verschickt aber keine E-Mail.
+          </p>
+
+          <form class="contact__form" novalidate data-contact-form>
+            <div class="field">
+              <label class="field__label" for="contact-name">Name</label>
+              <input
+                class="field__input"
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                autofocus
+              />
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact-email">E-Mail</label>
+              <input
+                class="field__input"
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact-topic">Anliegen</label>
+              <select
+                class="field__input"
+                id="contact-topic"
+                name="topic"
+                required
+              >
+                <option value="">Bitte wählen</option>
+                <option value="job">Jobangebot</option>
+                <option value="project">Projekt oder Zusammenarbeit</option>
+                <option value="sport">Rollhockey</option>
+                <option value="other">Etwas anderes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact-message">Nachricht</label>
+              <textarea
+                class="field__input field__input--area"
+                id="contact-message"
+                name="message"
+                rows="6"
+                maxlength="1000"
+                required
+              ></textarea>
+            </div>
+            <div class="contact__actions">
+              <button class="button button--primary" type="submit">
+                Absenden
+              </button>
+            </div>
+          </form>
+        </div>
+      </dialog>
 
       <section
         class="section section--data"
