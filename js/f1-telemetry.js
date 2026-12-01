@@ -11,7 +11,8 @@ export function formatRemaining(milliseconds) {
   return `${pad(days)} Tage ${pad(Math.floor(minutes / 60) % 24)} Std ${pad(minutes % 60)} Min`;
 }
 
-async function showNextRace(raceField, countdownField) {
+/** Nächstes Rennen mit Countdown; nach dem Finale das erste Rennen der nächsten Saison, sobald die API es kennt. */
+export async function showNextRace(raceField, countdownField) {
   let races;
   try {
     races = await getSeasonRaces();
@@ -20,12 +21,22 @@ async function showNextRace(raceField, countdownField) {
     return;
   }
 
-  const next = races.find((race) => !isFinished(race));
+  let next = races.find((race) => !isFinished(race));
+  const season = Number(races[0]?.season);
+  if (!next && season) {
+    try {
+      [next] = await getSeasonRaces(String(season + 1));
+    } catch {
+      // Ohne Antwort zur nächsten Saison bleibt es beim Saisonende
+    }
+  }
   if (!next) {
     raceField.textContent = "Saison beendet";
+    if (season) countdownField.textContent = `Kalender ${season + 1} folgt`;
     return;
   }
-  raceField.textContent = next.raceName;
+  raceField.textContent =
+    Number(next.season) > season ? `${next.raceName}, Saisonstart ${next.season}` : next.raceName;
 
   let timer;
   const update = () => {
