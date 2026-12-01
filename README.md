@@ -38,7 +38,7 @@ Darum kann man neben «Formel 1» zwischen der laufenden und der letzten Saison 
 
 Bis alle Daten fürs Diagramm da sind, kann es ein paar Sekunden dauern. Solange zeigen fünf Startlichter, wie weit es ist: Für jeden angekommenen Datensatz geht ein Licht an.
 
-Noch offen: Nach dem Saisonfinale am 6. Dezember gibt es keinen Countdown mehr, bis die API den Kalender 2027 liefert. Anfang November hatte sie dafür noch keine Rennen.
+Nach dem Saisonfinale am 6. Dezember zählt der Live-Streifen zum ersten Rennen der nächsten Saison, sobald die API den neuen Kalender kennt. Bis dahin steht dort «Kalender 2027 folgt». Eine leere Antwort für eine kommende Saison speichere ich nur eine Stunde, damit der neue Kalender schnell auftaucht.
 
 ## Kontaktformular
 
