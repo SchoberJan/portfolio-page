@@ -54,3 +54,20 @@ test("ein Rennen über zwei Seiten wird wieder zusammengesetzt", async (t) => {
     ],
   );
 });
+
+test("leere Antwort wird nach einer Stunde neu geladen, volle erst nach einer Woche", async (t) => {
+  const twoHoursAgo = Date.now() - 2 * 60 * 60 * 1000;
+  const store = new Map([
+    ["f1:2030.json?limit=100", JSON.stringify({ time: twoHoursAgo, data: { total: "0", RaceTable: { Races: [] } } })],
+    ["f1:2031.json?limit=100", JSON.stringify({ time: twoHoursAgo, data: { total: "1", RaceTable: { Races: [{ round: "1" }] } } })],
+  ]);
+  globalThis.localStorage = { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) };
+  t.after(() => delete globalThis.localStorage);
+  const fetched = t.mock.method(globalThis, "fetch", async () => answer({ total: "1", RaceTable: { Races: [{ round: "1" }] } }));
+
+  // Die künftige Saison war leer: inzwischen könnte der Kalender da sein
+  assert.equal((await getSeasonRaces("2030")).length, 1);
+  // Eine bekannte Saison bleibt im Cache
+  await getSeasonRaces("2031");
+  assert.equal(fetched.mock.callCount(), 1);
+});

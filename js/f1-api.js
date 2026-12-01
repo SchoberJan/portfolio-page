@@ -46,7 +46,8 @@ const pending = new Map();
  */
 function request(path) {
   const cached = readCache(CACHE_PREFIX + path);
-  const ttl = path.startsWith(CURRENT_SEASON) ? CACHE_TTL_MS : ARCHIVE_TTL_MS;
+  // Leer heisst bei einer künftigen Saison nur „noch nicht veröffentlicht“: darum nicht eine Woche festhalten
+  const ttl = path.startsWith(CURRENT_SEASON) || cached?.data.total === "0" ? CACHE_TTL_MS : ARCHIVE_TTL_MS;
   if (cached && Date.now() - cached.time < ttl)
     return Promise.resolve(cached.data);
 
