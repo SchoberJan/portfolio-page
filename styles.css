@@ -498,14 +498,18 @@ ol {
   text-transform: uppercase;
 }
 
-/* Masslinie unter jeder Abschnittsüberschrift */
+/* Masslinie unter jeder Abschnittsüberschrift: zwei Endstriche und die Linie dazwischen */
 .section__title::after {
+  --stroke: linear-gradient(var(--color-blueprint) 0 0);
   content: "";
   display: block;
   height: 0.5rem;
   margin-top: var(--space-sm);
-  border-inline: 1px solid var(--color-blueprint);
-  background: linear-gradient(var(--color-blueprint), var(--color-blueprint)) center / 100% 1px no-repeat;
+  background:
+    var(--stroke) left center / 1px 100%,
+    var(--stroke) right center / 1px 100%,
+    var(--stroke) center / 100% 1px;
+  background-repeat: no-repeat;
 }
 
 .section__text {
