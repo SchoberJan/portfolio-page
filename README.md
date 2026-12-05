@@ -20,6 +20,7 @@ Ich spiele Rollhockey in der Schweizer Nationalmannschaft und arbeite beruflich 
 | `js/car-explorer.js` | Das klickbare Auto bei «Über mich» |
 | `js/contact.js` | Kontaktformular im Dialog |
 | `js/contact-validation.js` | Prüfregeln fürs Kontaktformular |
+| `js/reveal.js` | Startet Animationen, sobald ein Element ins Bild scrollt |
 | `js/header.js`, `js/navigation.js`, `js/scroll-spy.js`, `js/footer.js` | Kopfzeile, Menü, aktiver Abschnitt, Jahreszahl |
 
 ## Die F1-Daten
