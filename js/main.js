@@ -8,6 +8,7 @@ import { initF1Telemetry } from "./f1-telemetry.js";
 import { initCarExplorer } from "./car-explorer.js";
 import { initSeasonSwitch } from "./f1-season.js";
 import { initContact } from "./contact.js";
+import { initReveal } from "./reveal.js";
 
 initHeader();
 initNavigation();
@@ -19,3 +20,4 @@ initF1Telemetry();
 initSeasonSwitch();
 initCarExplorer();
 initContact();
+initReveal(".section__title");

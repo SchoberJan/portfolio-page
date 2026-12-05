@@ -498,6 +498,13 @@ ol {
   text-transform: uppercase;
 }
 
+/* Registriert, damit die Länge animierbar ist */
+@property --rule-length {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
 /* Masslinie unter jeder Abschnittsüberschrift: zwei Endstriche und die Linie dazwischen */
 .section__title::after {
   --stroke: linear-gradient(var(--color-blueprint) 0 0);
@@ -508,8 +515,20 @@ ol {
   background:
     var(--stroke) left center / 1px 100%,
     var(--stroke) right center / 1px 100%,
-    var(--stroke) center / 100% 1px;
+    var(--stroke) center / var(--rule-length) 1px;
   background-repeat: no-repeat;
+}
+
+/* Beim Hineinscrollen zieht sich die Linie von der Mitte nach aussen */
+@media (prefers-reduced-motion: no-preference) {
+  /* Nur auf dem Weg nach „shown“ animieren, das Einklappen beim Laden springt */
+  .section__title[data-reveal="shown"]::after {
+    transition: --rule-length 900ms var(--ease-out);
+  }
+
+  .section__title[data-reveal="waiting"]::after {
+    --rule-length: 0%;
+  }
 }
 
 .section__text {
