@@ -498,8 +498,14 @@ ol {
   text-transform: uppercase;
 }
 
-/* Registriert, damit die Länge animierbar ist */
+/* Registriert, damit die Längen animierbar sind */
 @property --rule-length {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --tick-length {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 100%;
@@ -513,21 +519,25 @@ ol {
   height: 0.5rem;
   margin-top: var(--space-sm);
   background:
-    var(--stroke) left center / 1px 100%,
-    var(--stroke) right center / 1px 100%,
+    var(--stroke) left center / 1px var(--tick-length),
+    var(--stroke) right center / 1px var(--tick-length),
     var(--stroke) center / var(--rule-length) 1px;
   background-repeat: no-repeat;
 }
 
-/* Beim Hineinscrollen zieht sich die Linie von der Mitte nach aussen */
+/* Beim Hineinscrollen zieht sich die Linie von der Mitte nach aussen,
+   kurz bevor sie die Enden erreicht, klappen die Endstriche auf */
 @media (prefers-reduced-motion: no-preference) {
   /* Nur auf dem Weg nach „shown“ animieren, das Einklappen beim Laden springt */
   .section__title[data-reveal="shown"]::after {
-    transition: --rule-length 900ms var(--ease-out);
+    transition:
+      --rule-length 900ms var(--ease-out),
+      --tick-length 300ms var(--ease-out) 550ms;
   }
 
   .section__title[data-reveal="waiting"]::after {
     --rule-length: 0%;
+    --tick-length: 0%;
   }
 }
 
