@@ -531,8 +531,8 @@ ol {
   /* Nur auf dem Weg nach „shown“ animieren, das Einklappen beim Laden springt */
   .section__title[data-reveal="shown"]::after {
     transition:
-      --rule-length 900ms var(--ease-out),
-      --tick-length 300ms var(--ease-out) 550ms;
+      --rule-length 1600ms var(--ease-in-out),
+      --tick-length 600ms var(--ease-out) 1300ms;
   }
 
   .section__title[data-reveal="waiting"]::after {
