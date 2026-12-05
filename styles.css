@@ -331,6 +331,7 @@ ol {
 }
 
 .site-nav__list {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
@@ -350,14 +351,32 @@ ol {
   color: var(--color-text);
 }
 
-.site-nav__link--active::after {
+/* Markierung des aktiven Links: Position und Grösse des Links setzt js/scroll-spy.js.
+   Mobile sitzt sie links unter dem Text. */
+.site-nav__list::after {
   content: "";
   position: absolute;
+  top: 0;
   left: 0;
-  bottom: 0.25rem;
   width: 1rem;
   height: 2px;
   background-color: var(--color-accent);
+  pointer-events: none;
+  opacity: 0;
+  translate: var(--marker-left, 0px)
+    calc(var(--marker-top, 0px) + var(--marker-height, 0px) - 0.25rem - 2px);
+}
+
+.site-nav__list--marked::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav__list--marked::after {
+    transition:
+      translate 600ms var(--ease-in-out),
+      opacity var(--transition);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2005,10 +2024,10 @@ select.field__input {
     gap: var(--space-xl);
   }
 
-  .site-nav__link--active::after {
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
+  /* Ab Tablet mittig unter dem Link */
+  .site-nav__list::after {
+    translate: calc(var(--marker-left, 0px) + var(--marker-width, 0px) / 2 - 0.5rem)
+      calc(var(--marker-top, 0px) + var(--marker-height, 0px) - 2px);
   }
 
   .car-explorer {
