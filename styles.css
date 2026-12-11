@@ -1231,6 +1231,35 @@ ol {
   transition: opacity 200ms ease;
 }
 
+/* Die Runde unter Maus oder Fokus tritt nach vorne, die übrigen treten zurück.
+   Nur in der Breite, damit der Tooltip über dem Balken frei bleibt. Der Fokus
+   zählt nur, solange die Maus nicht über dem Diagramm ist, sonst wären zwei Runden vorne.
+   Bewusst ohne :has(), Safari aktualisiert es bei Hover in SVG nicht. */
+.driver-chart__bars {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.driver-chart__rounds:hover .driver-chart__round:not(:hover) .driver-chart__bars,
+.driver-chart__rounds:not(:hover):focus-within .driver-chart__round:not(:focus) .driver-chart__bars {
+  opacity: 0.35;
+}
+
+.driver-chart__round:hover .driver-chart__bars,
+.driver-chart__rounds:not(:hover) .driver-chart__round:focus .driver-chart__bars {
+  scale: 1.2 1;
+  filter: brightness(1.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .driver-chart__bars {
+    transition:
+      opacity 300ms var(--ease-out),
+      scale 300ms var(--ease-out),
+      filter 300ms var(--ease-out);
+  }
+}
+
 .driver-chart__bar--race {
   fill: var(--color-chart-race);
 }
