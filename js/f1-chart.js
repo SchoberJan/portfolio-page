@@ -241,8 +241,10 @@ function render(d3, canvas, tooltip, rows, animate) {
         .attr("tabindex", 0)
         .attr("role", "img");
       round.append("rect").attr("class", "driver-chart__hit");
-      round.append("path").attr("class", "driver-chart__bar driver-chart__bar--race").attr("d", flatBar);
-      round.append("path").attr("class", "driver-chart__bar driver-chart__bar--sprint").attr("d", flatBar);
+      // Eigene Gruppe, damit CSS beide Balken gemeinsam von der Grundlinie aus skalieren kann
+      const bars = round.append("g").attr("class", "driver-chart__bars");
+      bars.append("path").attr("class", "driver-chart__bar driver-chart__bar--race").attr("d", flatBar);
+      bars.append("path").attr("class", "driver-chart__bar driver-chart__bar--sprint").attr("d", flatBar);
       return round;
     })
     .attr("aria-label", (row) => `Runde ${row.round}, ${row.name}: ${describe(row).join(", ")}`);
