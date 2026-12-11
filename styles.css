@@ -1410,6 +1410,26 @@ ol {
   background-color: var(--color-chart-teammate);
 }
 
+/* Wie im Punktediagramm: der Teil unter der Maus tritt nach vorne */
+.duel__track:hover .duel__part:not(:hover) {
+  opacity: 0.35;
+}
+
+.duel__part:hover {
+  scale: 1 1.5;
+  filter: brightness(1.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duel__part {
+    transition:
+      flex-grow 500ms ease,
+      opacity 300ms var(--ease-out),
+      scale 300ms var(--ease-out),
+      filter 300ms var(--ease-out);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .duel__part {
     transition: none;
