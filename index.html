@@ -515,26 +515,16 @@
               ></p>
             </div>
             <div class="field">
-              <label class="field__label" for="contact-topic">Anliegen</label>
-              <select
-                class="field__input"
-                id="contact-topic"
-                name="topic"
-                required
-                aria-describedby="contact-topic-error"
+              <label class="field__label" for="contact-topic"
+                >Anliegen (optional)</label
               >
-                <option value="">Bitte wählen</option>
+              <select class="field__input" id="contact-topic" name="topic">
+                <option value="">Keine Angabe</option>
                 <option value="job">Jobangebot</option>
                 <option value="project">Projekt oder Zusammenarbeit</option>
                 <option value="sport">Rollhockey</option>
                 <option value="other">Etwas anderes</option>
               </select>
-              <p
-                class="field__error"
-                id="contact-topic-error"
-                data-error-for="topic"
-                hidden
-              ></p>
             </div>
             <div class="field">
               <label class="field__label" for="contact-message"
@@ -550,8 +540,7 @@
                 aria-describedby="contact-message-hint contact-message-error"
               ></textarea>
               <p class="field__hint" id="contact-message-hint">
-                <span data-contact-count>0</span> von 1000 Zeichen, mindestens
-                20
+                <span data-contact-count>0</span> von 1000 Zeichen
               </p>
               <p
                 class="field__error"

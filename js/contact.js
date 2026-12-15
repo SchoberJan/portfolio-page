@@ -13,7 +13,10 @@ export function initContact() {
   if (!dialog) return;
 
   const form = dialog.querySelector("[data-contact-form]");
-  const fields = [...form.elements].filter((element) => element.name);
+  // Nur Felder mit Fehlermeldung werden geprüft, das Anliegen ist freiwillig
+  const fields = [...form.elements].filter((element) =>
+    form.querySelector(`[data-error-for="${element.name}"]`),
+  );
   // Ein Feld meldet Fehler erst, wenn man es verlassen oder das Formular abgeschickt hat
   const touched = new Set();
   let submitted = false;

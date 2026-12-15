@@ -15,7 +15,11 @@ test("vollständige Angaben sind in Ordnung", () => {
 });
 
 test("leere Felder melden je eine Aufforderung", () => {
-  assert.deepEqual(Object.keys(validateContact({})).sort(), ["email", "message", "name", "topic"]);
+  assert.deepEqual(Object.keys(validateContact({})).sort(), ["email", "message", "name"]);
+});
+
+test("Anliegen ist freiwillig", () => {
+  assert.deepEqual(validateContact({ ...valid, topic: "" }), {});
 });
 
 test("Leerzeichen allein zählen nicht als Eingabe", () => {
@@ -31,8 +35,8 @@ test("E-Mail-Adresse braucht @ und eine Endung", () => {
   assert.equal(validateContact({ ...valid, email: "  lea@beispiel.ch  " }).email, undefined);
 });
 
-test("zu kurze Nachricht sagt, wie viele Zeichen fehlen", () => {
-  assert.match(validateContact({ ...valid, message: "Hallo Jan" }).message, /es fehlen noch 11/);
+test("auch eine kurze Nachricht reicht", () => {
+  assert.equal(validateContact({ ...valid, message: "Hallo" }).message, undefined);
 });
 
 test("Grenzen der Nachricht: genau das Maximum geht, eins mehr nicht", () => {
