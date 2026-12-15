@@ -498,7 +498,10 @@ ol {
    Sections
    ========================================================================== */
 
+/* overflow-x: clip verhindert, dass das vergrösserte Auto die Seite verbreitert. Safari schneidet
+   damit aber auch oben und unten ab, darum hier am Abschnitt, wo das Polster Platz lässt, statt an der Bühne. */
 .section {
+  overflow-x: clip;
   padding-block: var(--space-section);
   scroll-margin-top: var(--header-height);
 }
@@ -1493,8 +1496,6 @@ ol {
   container-type: inline-size;
   aspect-ratio: 1000 / 400;
   clip-path: inset(-3rem);
-  /* Das vergrösserte Auto darf die Seite nicht verbreitern; oben bleibt der Puls der Markierungen sichtbar */
-  overflow-x: clip;
 }
 
 .car-explorer--detail .car-explorer__stage {
