@@ -29,7 +29,7 @@ Die Daten kommen von der [Jolpica-F1-API](https://api.jolpi.ca/ergast/f1), die S
 
 Damit nicht jeder Besuch die API neu abfragt, speichere ich die Antworten im `localStorage`: die laufende Saison für eine Stunde, eine abgeschlossene für eine Woche. Ist die API einmal nicht erreichbar, zeigt die Seite die zuletzt gespeicherten Daten.
 
-Die API erlaubt nur wenige Anfragen pro Sekunde und sperrt danach etwa zehn Sekunden. Deshalb schickt die Seite höchstens vier Anfragen in 1,2 Sekunden ab. Wird trotzdem eine abgelehnt, wartet sie zwölf Sekunden und versucht es noch zweimal.
+Die API erlaubt nur wenige Anfragen pro Sekunde und sperrt danach etwa zehn Sekunden. Deshalb schickt die Seite höchstens vier Anfragen in 1,2 Sekunden ab. Zuerst lädt, was oben auf der Seite steht, die Daten fürs Diagramm kommen danach im Hintergrund. Wer normal scrollt, findet es fertig vor. Wird trotzdem eine Anfrage abgelehnt, wartet die Seite zwölf Sekunden und versucht es noch zweimal.
 
 ## Saisonwechsel
 
