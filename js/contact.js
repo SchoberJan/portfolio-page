@@ -17,7 +17,9 @@ export function initContact() {
   const fields = [...form.elements].filter((element) =>
     form.querySelector(`[data-error-for="${element.name}"]`),
   );
-  // Ein Feld meldet Fehler erst, wenn man es verlassen oder das Formular abgeschickt hat
+  // Ein Feld meldet Fehler erst, wenn man darin getippt und es verlassen oder das Formular abgeschickt hat.
+  // Nur durchklicken (z. B. mit Tab) löst also noch keine Fehler aus.
+  const edited = new Set();
   const touched = new Set();
   let submitted = false;
   const count = form.querySelector("[data-contact-count]");
@@ -51,11 +53,12 @@ export function initContact() {
   };
 
   form.addEventListener("focusout", (event) => {
-    if (!event.target.name) return;
+    if (!edited.has(event.target.name)) return;
     touched.add(event.target.name);
     showErrors();
   });
-  form.addEventListener("input", () => {
+  form.addEventListener("input", (event) => {
+    edited.add(event.target.name);
     count.textContent = messageField.value.length;
     showErrors();
   });
@@ -93,6 +96,7 @@ export function initContact() {
     stopSending();
     if (done.hidden) return;
     form.reset();
+    edited.clear();
     touched.clear();
     submitted = false;
     showErrors();

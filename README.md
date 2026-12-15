@@ -43,7 +43,7 @@ Nach dem Saisonfinale am 6. Dezember zählt der Live-Streifen zum ersten Rennen 
 
 ## Kontaktformular
 
-Über «Kontaktiere mich» oder das Brief-Symbol neben LinkedIn öffnet sich das Formular als Dialog. Die Eingaben prüfe ich selbst: Name, eine gültige E-Mail-Adresse und eine Nachricht mit höchstens 1000 Zeichen; das Anliegen ist freiwillig. Fehler erscheinen direkt beim Feld, sobald man es verlässt oder abschickt.
+Über «Kontaktiere mich» oder das Brief-Symbol neben LinkedIn öffnet sich das Formular als Dialog. Die Eingaben prüfe ich selbst: Name, eine gültige E-Mail-Adresse und eine Nachricht mit höchstens 1000 Zeichen; das Anliegen ist freiwillig. Fehler erscheinen direkt beim Feld, sobald man darin getippt und es verlassen oder das Formular abgeschickt hat; blosses Durchklicken löst noch keine Fehler aus.
 
 Die Seite ist statisch und hat keinen Server, deshalb geht keine E-Mail raus. Das Formular zeigt nach dem Absenden kurz «Wird gesendet …» und dann eine Bestätigung. Für einen echten Versand könnte man später einen Dienst wie Web3Forms anbinden.
 
