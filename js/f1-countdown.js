@@ -119,6 +119,7 @@ function createPodiumItem(result) {
 /**
  * Zeigt den Rennkalender der Saison: links die Rennliste, in der Mitte die
  * Streckenform und rechts den Countdown bzw. bei gefahrenen Rennen die Top 3.
+ * Das Promise erfüllt sich, sobald der Kalender steht.
  */
 export function initF1Countdown() {
   const root = document.querySelector("[data-f1-countdown]");
@@ -310,5 +311,5 @@ export function initF1Countdown() {
   };
 
   document.addEventListener(SEASON_CHANGE, ({ detail }) => load(detail));
-  load();
+  return load();
 }

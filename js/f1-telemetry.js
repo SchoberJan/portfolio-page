@@ -71,12 +71,12 @@ async function showLeader(leaderField) {
 /**
  * Füllt den Live-Streifen der Landing mit Daten aus der F1-API.
  * Beide Anfragen sind unabhängig: fällt eine aus, bleibt die andere sichtbar.
+ * Das Promise erfüllt sich, sobald beide Felder gefüllt sind.
  */
 export function initF1Telemetry() {
   const root = document.querySelector("[data-f1-telemetry]");
   if (!root) return;
 
   const field = (name) => root.querySelector(`[data-${name}]`);
-  showNextRace(field("race"), field("countdown"));
-  showLeader(field("leader"));
+  return Promise.all([showNextRace(field("race"), field("countdown")), showLeader(field("leader"))]);
 }
