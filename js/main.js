@@ -14,10 +14,11 @@ initHeader();
 initNavigation();
 initScrollSpy();
 initFooter();
-initF1Countdown();
-initF1Chart();
-initF1Telemetry();
+// Zuerst lädt, was oben sichtbar ist. Das Diagramm startet erst danach, so stehen seine
+// vielen Anfragen hinten in der Warteschlange und laden im Hintergrund.
+const firstData = Promise.allSettled([initF1Telemetry(), initF1Countdown()]);
 initSeasonSwitch();
+initF1Chart(firstData);
 initCarExplorer();
 initContact();
 initReveal(".section__title");

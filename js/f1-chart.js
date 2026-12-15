@@ -300,8 +300,9 @@ function render(d3, canvas, tooltip, rows, animate) {
 /**
  * Fahrerübersicht: Punkte des gewählten Fahrers pro Rennen (Rennen und Sprint),
  * darunter der Vergleich mit dem Teamkollegen in Qualifying und Rennen.
+ * Die Daten lädt es erst, wenn `after` erfüllt ist.
  */
-export function initF1Chart() {
+export function initF1Chart(after = Promise.resolve()) {
   const root = document.querySelector("[data-f1-chart]");
   if (!root) return;
 
@@ -489,5 +490,6 @@ export function initF1Chart() {
   };
 
   document.addEventListener(SEASON_CHANGE, ({ detail }) => load(detail));
-  load();
+  // Hat jemand inzwischen schon die Saison gewechselt, läuft diese Ladung bereits
+  after.then(() => loadId === 0 && load());
 }
