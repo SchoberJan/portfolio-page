@@ -279,10 +279,11 @@ function render(d3, canvas, tooltip, rows, animate) {
     }
     tooltip.hidden = false;
 
-    // Über dem Balken zentriert, aber nie aus dem Diagramm hinaus
+    // Über dem Balken zentriert, aber nie über der Y-Achse oder aus dem Diagramm hinaus
     const center = canvas.offsetLeft + x(row.round) + x.bandwidth() / 2;
     const half = tooltip.offsetWidth / 2;
-    const left = Math.max(half, Math.min(center, canvas.offsetLeft + canvas.clientWidth - half));
+    const minLeft = canvas.offsetLeft + MARGIN.left + half;
+    const left = Math.max(minLeft, Math.min(center, canvas.offsetLeft + canvas.clientWidth - half));
     tooltip.style.left = `${left}px`;
     tooltip.style.top = `${canvas.offsetTop + y(total(row))}px`;
   };
@@ -405,6 +406,13 @@ export function initF1Chart(after = Promise.resolve()) {
   };
 
   select.addEventListener("change", showDriver);
+
+  // Safari setzt beim Tippen auf eine leere Fläche den Fokus nicht um, darum hier selbst schliessen
+  document.addEventListener("pointerdown", ({ target }) => {
+    if (tooltip.hidden || target.closest(".driver-chart__round")) return;
+    tooltip.hidden = true;
+    if (document.activeElement?.matches(".driver-chart__round")) document.activeElement.blur();
+  });
 
   // Legende als Schalter: hebt Renn- oder Sprintpunkte hervor, erneuter Klick hebt es auf
   const highlightButtons = root.querySelectorAll("[data-highlight]");
