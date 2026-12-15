@@ -1367,6 +1367,10 @@ ol {
   margin-top: var(--space-lg);
 }
 
+.duel__note {
+  margin-top: var(--space-xs);
+}
+
 .duel__average {
   font-size: 1.25rem;
   font-weight: 600;
