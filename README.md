@@ -18,6 +18,7 @@ Ich spiele Rollhockey in der Schweizer Nationalmannschaft und arbeite beruflich 
 | `js/f1-chart.js` | Punktediagramm mit D3.js und Teamduell |
 | `js/f1-telemetry.js` | Live-Daten im Startbereich |
 | `js/car-explorer.js` | Das klickbare Auto bei «Über mich» |
+| `js/rollhockey.js` | Zeitstrahl der Nationalmannschaft aus `data/rollhockey.json` |
 | `js/contact.js` | Kontaktformular im Dialog |
 | `js/contact-validation.js` | Prüfregeln fürs Kontaktformular |
 | `js/reveal.js` | Startet Animationen, sobald ein Element ins Bild scrollt |
