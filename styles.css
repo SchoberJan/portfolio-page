@@ -210,6 +210,21 @@ ol {
   background-color: var(--color-accent-hover);
 }
 
+/* Zweitrangige Aktion: nur Rahmen, damit sie neben dem türkisen Button zurücktritt */
+.button--outline {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.button--outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 /* Während des Sendens: Button gedämpft und ohne Anheben */
 .button[aria-disabled="true"] {
   opacity: 0.7;
@@ -1584,11 +1599,11 @@ ol {
     color var(--transition);
 }
 
-/* Tippfläche von 44px, ohne den Kreis grösser zu zeichnen */
+/* Tippfläche von 48px, ohne den Kreis grösser zu zeichnen; inset zählt ab der Innenkante des Rahmens */
 .car-explorer__hotspot::before {
   content: "";
   position: absolute;
-  inset: -0.5rem;
+  inset: calc(-0.625rem - 1px);
 }
 
 /* Punkt in der Mitte: zeigt ohne Beschriftung, dass die Stelle klickbar ist */
@@ -1658,10 +1673,9 @@ ol {
   color: var(--color-text-muted);
 }
 
-/* Beschriftung wie eine Legende auf dem Bauplan, kein Satz */
-.car-explorer__hint {
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
+/* Zurück zum ganzen Auto, nur mit Auswahl sichtbar */
+.car-explorer__back {
+  justify-self: start;
 }
 
 /* Stückliste unter dem Auto: jeder Eintrag öffnet sein Bauteil wie die Markierung */

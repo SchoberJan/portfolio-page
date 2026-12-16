@@ -7,7 +7,7 @@ const DRAWN_LINES =
   ":is(path, rect, circle, ellipse):not(.car-explorer__zone, .car-explorer__axis, .car-explorer__dash)";
 // Breite der Zeichnung im viewBox des SVG
 const DRAWING_WIDTH = 1000;
-// Markierungen bleiben mit ihrer Tippfläche von 44px ganz im Ausschnitt
+// Markierungen bleiben mit ihrer Tippfläche von 48px ganz im Ausschnitt
 const EDGE_PX = 28;
 // Kamera wie im Film: weich anfahren und lange ausrollen, nie ruckartig
 const SWAY = "cubic-bezier(0.37, 0, 0.63, 1)";
@@ -72,7 +72,7 @@ export function initCarExplorer() {
   const stage = root.querySelector("[data-car-stage]");
   const detail = root.querySelector(".car-explorer__detail");
   const scale = root.querySelector("[data-car-scale]");
-  const hint = root.querySelector("[data-car-hint]");
+  const back = root.querySelector("[data-car-back]");
   const controls = [...root.querySelectorAll("[data-part]")];
   const hotspots = [...stage.querySelectorAll("button[data-part]")];
   const panels = [...root.querySelectorAll("[data-panel]")];
@@ -141,7 +141,7 @@ export function initCarExplorer() {
     }
     for (const panel of panels) panel.hidden = panel.dataset.panel !== part;
     // Ohne Auswahl erklärt die Übersicht unter dem Auto, was es zu sehen gibt
-    hint.hidden = !part;
+    back.hidden = !part;
     layout(true);
   };
 
@@ -155,12 +155,17 @@ export function initCarExplorer() {
     if (current) root.querySelector(".car-explorer__panels").scrollIntoView({ block: "nearest" });
   });
 
-  // An der ganzen Seite: nach einem Klick auf die Karosserie oder in Safari liegt der Fokus nicht im Auto
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !current) return;
+  // Zurück zum ganzen Auto; der Fokus geht an die Markierung, weil der Button dabei verschwindet
+  const close = () => {
     const hotspot = hotspots.find((button) => button.dataset.part === current);
     select(null);
     hotspot.focus();
+  };
+  back.addEventListener("click", close);
+
+  // An der ganzen Seite: nach einem Klick auf die Karosserie oder in Safari liegt der Fokus nicht im Auto
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && current) close();
   });
 
   // Breite ändert sich (Drehen, Fenstergrösse): Kamera und Markierungen neu ausrichten
