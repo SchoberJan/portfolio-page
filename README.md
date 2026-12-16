@@ -48,6 +48,10 @@ Nach dem Saisonfinale am 6. Dezember zählt der Live-Streifen zum ersten Rennen 
 
 Die Seite ist statisch und hat keinen Server, deshalb geht keine E-Mail raus. Das Formular zeigt nach dem Absenden kurz «Wird gesendet …» und dann eine Bestätigung. Für einen echten Versand könnte man später einen Dienst wie Web3Forms anbinden.
 
+## Lebenslauf
+
+`docs/cv-jan-schober.pdf` ist eine öffentliche Fassung meines Lebenslaufs. Weil das Repository und die Seite für alle sichtbar sind, habe ich persönliche Daten herausgenommen: Adresse, Geburtsdatum, Telefonnummer, E-Mail-Adresse und die Kontaktdaten meiner Referenz. Die Referenz gibt es auf Anfrage.
+
 ## Warum ohne Login oder API-Schlüssel
 
 Die F1-API ist öffentlich und braucht keinen Schlüssel, und die Seite speichert nichts über ihre Besucher. Ein Schlüssel im Code wäre im öffentlichen Repository sowieso für alle lesbar. Deshalb habe ich bewusst auf Authentifizierung verzichtet.
