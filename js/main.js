@@ -9,6 +9,7 @@ import { initCarExplorer } from "./car-explorer.js";
 import { initSeasonSwitch } from "./f1-season.js";
 import { initContact } from "./contact.js";
 import { initReveal } from "./reveal.js";
+import { initRollhockey } from "./rollhockey.js";
 
 initHeader();
 initNavigation();
@@ -20,5 +21,6 @@ const firstData = Promise.allSettled([initF1Telemetry(), initF1Countdown()]);
 initSeasonSwitch();
 initF1Chart(firstData);
 initCarExplorer();
+initRollhockey();
 initContact();
 initReveal(".section__title");
