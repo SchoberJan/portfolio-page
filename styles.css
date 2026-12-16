@@ -2093,8 +2093,13 @@ ol {
 }
 
 /* Kontaktformular: schwebt auf Karbon über der abgedunkelten Seite */
-.about__contact {
-  margin-top: var(--space-lg);
+/* Abschluss von «Mein Setup»: erst alles gesehen, dann die Einladung zum Kontakt */
+.about__outro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+  margin-top: var(--space-xl);
 }
 
 /* Solange der Dialog offen ist, scrollt die Seite dahinter nicht mit */
