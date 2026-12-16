@@ -377,8 +377,11 @@
                 aria-label="Cockpit anzeigen"
               ></button>
             </div>
-            <p class="car-explorer__hint" data-car-hint>Bauteil wählen</p>
+            <p class="car-explorer__hint" data-car-hint hidden>
+              Ganzes Auto: Punkt erneut wählen
+            </p>
           </div>
+
 
           <div class="car-explorer__panels" aria-live="polite">
             <div
@@ -449,6 +452,69 @@
               </p>
             </div>
           </div>
+
+          <!-- Stückliste wie auf dem Bauplan, in der Reihenfolge der Punkte von links nach rechts -->
+          <ul class="car-explorer__overview">
+            <li>
+              <button
+                class="car-explorer__entry"
+                type="button"
+                data-part="telemetry"
+                aria-pressed="false"
+                aria-controls="part-telemetry"
+              >
+                <span class="car-explorer__entry-label">Telemetrie</span>
+                <span class="car-explorer__entry-text"
+                  >Junior Finance &amp; Power BI Specialist bei der Fabromont
+                  AG.</span
+                >
+              </button>
+            </li>
+            <li>
+              <button
+                class="car-explorer__entry"
+                type="button"
+                data-part="cockpit"
+                aria-pressed="false"
+                aria-controls="part-cockpit"
+              >
+                <span class="car-explorer__entry-label">Cockpit</span>
+                <span class="car-explorer__entry-text"
+                  >Teilzeitstudium BSc Wirtschaftsinformatik an der BFH.</span
+                >
+              </button>
+            </li>
+            <li>
+              <button
+                class="car-explorer__entry"
+                type="button"
+                data-part="power"
+                aria-pressed="false"
+                aria-controls="part-power"
+              >
+                <span class="car-explorer__entry-label">Antrieb</span>
+                <span class="car-explorer__entry-text"
+                  >Rollhockey in der Nationalmannschaft, drei
+                  WM-Teilnahmen.</span
+                >
+              </button>
+            </li>
+            <li>
+              <button
+                class="car-explorer__entry"
+                type="button"
+                data-part="chassis"
+                aria-pressed="false"
+                aria-controls="part-chassis"
+              >
+                <span class="car-explorer__entry-label">Chassis</span>
+                <span class="car-explorer__entry-text"
+                  >Bankkaufmann EFZ und mehrere Jahre in der
+                  Kundenberatung.</span
+                >
+              </button>
+            </li>
+          </ul>
         </div>
 
         <div class="container tournaments" data-tournaments>

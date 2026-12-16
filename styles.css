@@ -1664,6 +1664,58 @@ ol {
   color: var(--color-text-muted);
 }
 
+/* Stückliste unter dem Auto: jeder Eintrag öffnet sein Bauteil wie die Markierung */
+.car-explorer__overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.car-explorer__entry {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-sm) 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.car-explorer__entry-label {
+  font-weight: 600;
+  font-stretch: 112%;
+  color: var(--color-accent);
+}
+
+.car-explorer__entry:hover,
+.car-explorer__entry[data-active] {
+  border-top-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.car-explorer__entry[data-active] {
+  box-shadow: inset 0 1px 0 var(--color-accent);
+}
+
+/* Fährt man über einen Eintrag, leuchtet seine Markierung im Auto mit */
+.car-explorer:has(.car-explorer__entry[data-part="telemetry"]:hover) .car-explorer__hotspot--telemetry,
+.car-explorer:has(.car-explorer__entry[data-part="cockpit"]:hover) .car-explorer__hotspot--cockpit,
+.car-explorer:has(.car-explorer__entry[data-part="power"]:hover) .car-explorer__hotspot--power,
+.car-explorer:has(.car-explorer__entry[data-part="chassis"]:hover) .car-explorer__hotspot--chassis {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
 /* Der Text steht ohne eigene Fläche direkt auf dem Bauplan */
 .car-explorer__panels {
   scroll-margin-block: calc(var(--header-height) + var(--space-md)) var(--space-md);
@@ -2269,6 +2321,11 @@ select.field__input {
 @media (min-width: 768px) {
   :root {
     --header-height: 4.5rem;
+  }
+
+  .car-explorer__overview {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-lg);
   }
 
   .nav-toggle {

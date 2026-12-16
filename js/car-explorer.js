@@ -9,8 +9,6 @@ const DRAWN_LINES =
 const DRAWING_WIDTH = 1000;
 // Markierungen bleiben mit ihrer Tippfläche von 44px ganz im Ausschnitt
 const EDGE_PX = 28;
-const HINT_OPEN = "Bauteil wählen";
-const HINT_CLOSE = "Ganzes Auto: Punkt erneut wählen";
 // Kamera wie im Film: weich anfahren und lange ausrollen, nie ruckartig
 const SWAY = "cubic-bezier(0.37, 0, 0.63, 1)";
 const LAND = "cubic-bezier(0.22, 0.61, 0.36, 1)";
@@ -142,7 +140,8 @@ export function initCarExplorer() {
       }
     }
     for (const panel of panels) panel.hidden = panel.dataset.panel !== part;
-    hint.textContent = part ? HINT_CLOSE : HINT_OPEN;
+    // Ohne Auswahl erklärt die Übersicht unter dem Auto, was es zu sehen gibt
+    hint.hidden = !part;
     layout(true);
   };
 
