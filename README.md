@@ -12,9 +12,9 @@ Die Website stellt Jan Schober als Junior Finance & Power BI Specialist, Wirtsch
 
 | Abschnitt | Inhalt |
 |---|---|
-| **Home** | Name, Kurzprofil, LinkedIn, Kontakt und ein Live-Streifen mit Daten der laufenden F1-Saison |
+| **Home** | Name, Kurzprofil, LinkedIn und Kontakt |
 | **Mein Setup** | Klickbares F1-Auto mit vier Bereichen (Beruf, Studium, Ausbildung, Sport) und Zeitstrahl der Turniere mit der Nationalmannschaft |
-| **Interessen** | F1-Auswertung mit Rennkalender, Countdown, Streckenkarte, Punktediagramm und Teamduell |
+| **Interessen** | F1-Auswertung mit Live-Streifen, Rennkalender, Countdown, Streckenkarte, Punktediagramm und Teamduell |
 | **Kontakt** | Kontaktformular als Dialog, erreichbar von überall auf der Seite |
 
 ---
@@ -59,9 +59,9 @@ Die Website ist vollständig statisch und läuft direkt im Browser:
 
 Alle Features sind sofort verfügbar:
 
-- Kurzprofil und aktuelle F1-Daten → **Home**
+- Kurzprofil, LinkedIn und Kontakt → **Home**
 - Beruf, Studium, Ausbildung und Rollhockey → Punkte am Auto bei **Mein Setup**
-- Rennkalender, Diagramm und Teamduell → **Interessen**
+- Live-Streifen, Rennkalender, Diagramm und Teamduell → **Interessen**
 - Nachricht schreiben → Button **Kontaktiere mich**
 
 > Die F1-Daten kommen live von der API und werden im Browser zwischengespeichert. Kein Login nötig.
@@ -86,7 +86,7 @@ portfolio-page/
 │   ├── f1-countdown.js            # Rennkalender, Countdown und Podium
 │   ├── circuit-map.js             # Streckenform des gewählten Rennens
 │   ├── f1-chart.js                # Punktediagramm mit D3.js und Teamduell
-│   ├── f1-telemetry.js            # Live-Daten im Startbereich
+│   ├── f1-telemetry.js            # Live-Streifen im F1-Abschnitt
 │   ├── car-explorer.js            # Klickbares Auto bei «Mein Setup»
 │   ├── rollhockey.js              # Zeitstrahl aus data/rollhockey.json
 │   ├── contact.js                 # Kontaktformular im Dialog
@@ -134,7 +134,7 @@ Die API nennt die laufende Saison einfach `current`. Wann das auf 2027 umspringt
 
 Bis alle Daten fürs Diagramm da sind, kann es ein paar Sekunden dauern. Solange zeigen fünf Startlichter, wie weit es ist: Für jeden angekommenen Datensatz geht ein Licht an.
 
-Nach dem Saisonfinale zählt der Live-Streifen zum ersten Rennen der nächsten Saison, sobald die API den neuen Kalender kennt. Bis dahin steht dort «Kalender 2027 folgt». Eine leere Antwort für eine kommende Saison speichert die Seite nur eine Stunde, damit der neue Kalender schnell auftaucht.
+Nach dem Saisonfinale zählt der Live-Streifen zum ersten Rennen der nächsten Saison, sobald die API den neuen Kalender kennt, und aus «WM-Führung» wird «Weltmeister 2026». Bis der Kalender da ist, steht dort «Kalender 2027 folgt». Solange die API noch nicht geantwortet hat, zeigen die Felder ein Skelett in Zeilenhöhe, damit beim Füllen nichts springt. Eine leere Antwort für eine kommende Saison speichert die Seite nur eine Stunde, damit der neue Kalender schnell auftaucht.
 
 ---
 

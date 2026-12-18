@@ -108,33 +108,6 @@
               </button>
             </div>
           </div>
-
-          <aside
-            class="telemetry"
-            aria-label="Live-Daten der laufenden F1-Saison"
-            data-f1-telemetry
-          >
-            <dl class="telemetry__data">
-              <div class="telemetry__item">
-                <dt class="telemetry__label">Nächstes Rennen</dt>
-                <dd class="telemetry__value" data-race>Wird geladen …</dd>
-              </div>
-              <div class="telemetry__item">
-                <dt class="telemetry__label">Rennstart in</dt>
-                <dd
-                  class="telemetry__value telemetry__value--data"
-                  data-countdown
-                >
-                  –
-                </dd>
-              </div>
-              <div class="telemetry__item">
-                <dt class="telemetry__label">WM-Führung</dt>
-                <dd class="telemetry__value" data-leader>Wird geladen …</dd>
-              </div>
-            </dl>
-            <a class="telemetry__link" href="#interests">Zur F1-Auswertung</a>
-          </aside>
         </div>
       </section>
 
@@ -684,6 +657,38 @@
             In der Formel 1 fallen Höchstleistung und Datenanalyse zusammen.
             Hier läuft die aktuelle Saison live mit.
           </p>
+
+          <!-- Leere Werte zeigen ein Skelett in Zeilenhöhe, bis die API antwortet -->
+          <aside
+            class="telemetry"
+            aria-label="Live-Daten der laufenden F1-Saison"
+            aria-busy="true"
+            data-f1-telemetry
+          >
+            <dl class="telemetry__data">
+              <div class="telemetry__item">
+                <dt class="telemetry__label" data-field="raceLabel">
+                  Nächstes Rennen
+                </dt>
+                <dd class="telemetry__value" data-field="race"></dd>
+              </div>
+              <div class="telemetry__item">
+                <dt class="telemetry__label" data-field="countdownLabel">
+                  Rennstart in
+                </dt>
+                <dd
+                  class="telemetry__value telemetry__value--data"
+                  data-field="countdown"
+                ></dd>
+              </div>
+              <div class="telemetry__item">
+                <dt class="telemetry__label" data-field="leaderLabel">
+                  WM-Führung
+                </dt>
+                <dd class="telemetry__value" data-field="leader"></dd>
+              </div>
+            </dl>
+          </aside>
 
           <article class="interest" aria-labelledby="f1-title">
             <div class="interest__header">

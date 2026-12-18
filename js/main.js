@@ -15,7 +15,7 @@ initHeader();
 initNavigation();
 initScrollSpy();
 initFooter();
-// Zuerst lädt, was oben sichtbar ist. Das Diagramm startet erst danach, so stehen seine
+// Zuerst laden Live-Streifen und Rennkalender. Das Diagramm startet erst danach, so stehen seine
 // vielen Anfragen hinten in der Warteschlange und laden im Hintergrund.
 const firstData = Promise.allSettled([initF1Telemetry(), initF1Countdown()]);
 initSeasonSwitch();

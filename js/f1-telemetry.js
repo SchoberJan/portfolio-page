@@ -11,13 +11,17 @@ export function formatRemaining(milliseconds) {
   return `${pad(days)} Tage ${pad(Math.floor(minutes / 60) % 24)} Std ${pad(minutes % 60)} Min`;
 }
 
-/** Nächstes Rennen mit Countdown; nach dem Finale das erste Rennen der nächsten Saison, sobald die API es kennt. */
-export async function showNextRace(raceField, countdownField) {
+/**
+ * Nächstes Rennen mit Countdown; nach dem Finale das erste Rennen der nächsten Saison, sobald die API es kennt.
+ * Die Beschriftungen folgen dem Stand: „Rennstart in“ während der Saison, „Saisonstart in“ danach.
+ */
+export async function showNextRace(fields) {
   let races;
   try {
     races = await getSeasonRaces();
   } catch {
-    raceField.textContent = NO_DATA;
+    fields.race.textContent = NO_DATA;
+    fields.countdown.textContent = "–";
     return;
   }
 
@@ -31,45 +35,54 @@ export async function showNextRace(raceField, countdownField) {
     }
   }
   if (!next) {
-    raceField.textContent = "Saison beendet";
-    if (season) countdownField.textContent = `Kalender ${season + 1} folgt`;
+    fields.raceLabel.textContent = season ? `Saison ${season}` : "Saison";
+    fields.race.textContent = "Beendet";
+    fields.countdownLabel.textContent = "Saisonstart";
+    fields.countdown.textContent = season ? `Kalender ${season + 1} folgt` : "Kalender folgt";
     return;
   }
-  raceField.textContent =
-    Number(next.season) > season ? `${next.raceName}, Saisonstart ${next.season}` : next.raceName;
+  const opener = Number(next.season) > season;
+  fields.raceLabel.textContent = opener ? `Saisonstart ${next.season}` : "Nächstes Rennen";
+  fields.countdownLabel.textContent = opener ? "Saisonstart in" : "Rennstart in";
+  fields.race.textContent = next.raceName;
 
   let timer;
   const update = () => {
     // Nach dem Rennen von selbst weiter zum nächsten, auch wenn der Tab offen bleibt
     if (isFinished(next)) {
       clearInterval(timer);
-      showNextRace(raceField, countdownField);
+      showNextRace(fields);
       return;
     }
     const remaining = toDate(next) - Date.now();
-    countdownField.textContent = remaining > 0 ? formatRemaining(remaining) : "Rennen läuft";
+    fields.countdown.textContent = remaining > 0 ? formatRemaining(remaining) : "Rennen läuft";
   };
   update();
   timer = setInterval(update, UPDATE_INTERVAL_MS);
 }
 
-async function showLeader(leaderField) {
+/** WM-Führender; ist das letzte Rennen der Saison gefahren, heisst er Weltmeister. */
+export async function showLeader(fields) {
   let standings;
+  let races;
   try {
-    standings = await getDriverStandings();
+    [standings, races] = await Promise.all([getDriverStandings(), getSeasonRaces()]);
   } catch {
-    leaderField.textContent = NO_DATA;
+    fields.leader.textContent = NO_DATA;
     return;
   }
 
   const [leader] = standings;
-  leaderField.textContent = leader
+  if (leader && races.length && races.every(isFinished)) {
+    fields.leaderLabel.textContent = `Weltmeister ${races[0].season}`;
+  }
+  fields.leader.textContent = leader
     ? `${leader.Driver.familyName}, ${leader.points} Punkte`
     : "Noch keine Wertung";
 }
 
 /**
- * Füllt den Live-Streifen der Landing mit Daten aus der F1-API.
+ * Füllt den Live-Streifen im F1-Abschnitt mit Daten aus der F1-API.
  * Beide Anfragen sind unabhängig: fällt eine aus, bleibt die andere sichtbar.
  * Das Promise erfüllt sich, sobald beide Felder gefüllt sind.
  */
@@ -77,6 +90,9 @@ export function initF1Telemetry() {
   const root = document.querySelector("[data-f1-telemetry]");
   if (!root) return;
 
-  const field = (name) => root.querySelector(`[data-${name}]`);
-  return Promise.all([showNextRace(field("race"), field("countdown")), showLeader(field("leader"))]);
+  const fields = {};
+  for (const element of root.querySelectorAll("[data-field]")) fields[element.dataset.field] = element;
+  return Promise.all([showNextRace(fields), showLeader(fields)]).finally(() => {
+    root.removeAttribute("aria-busy");
+  });
 }

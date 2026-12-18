@@ -464,12 +464,11 @@ ol {
   margin-top: var(--space-lg);
 }
 
-/* Live-Streifen mit Daten aus der F1-API */
+/* Live-Streifen mit Daten aus der F1-API, oben im F1-Abschnitt */
 .telemetry {
-  display: grid;
-  gap: var(--space-md);
+  margin-top: var(--space-lg);
   padding-block: var(--space-md);
-  border-top: 1px solid var(--color-border);
+  border-block: 1px solid var(--color-border);
 }
 
 .telemetry__data {
@@ -495,18 +494,26 @@ ol {
   color: var(--color-accent);
 }
 
-.telemetry__link {
-  justify-self: start;
-  align-self: center;
-  font-weight: 600;
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  transition: color var(--transition);
+/* Skelett in Zeilenhöhe, solange die API noch nicht geantwortet hat: nichts springt beim Füllen */
+.telemetry__value:empty::before {
+  content: "";
+  display: block;
+  width: min(10rem, 80%);
+  height: 1.3em;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-border);
 }
 
-.telemetry__link:hover {
-  color: var(--color-accent-hover);
+@media (prefers-reduced-motion: no-preference) {
+  .telemetry__value:empty::before {
+    animation: telemetry-loading 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes telemetry-loading {
+  to {
+    opacity: 0.4;
+  }
 }
 
 /* ==========================================================================
@@ -2373,10 +2380,6 @@ select.field__input {
 
   .car-explorer {
     --car-stroke: 1.5;
-  }
-
-  .telemetry {
-    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .telemetry__data {
