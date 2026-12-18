@@ -13,7 +13,7 @@ test("jedes Turnier hat Jahr, Turnier, Ort, Land und Team", () => {
   }
 });
 
-test("Zeitstrahl: ein Abschnitt pro Jahr, Jahre ohne Turnier als eine Lücke", () => {
+test("Zeitstrahl: ein Abschnitt pro Jahr, neustes zuerst, Jahre ohne Turnier als eine Lücke", () => {
   const timeline = buildTimeline([
     { year: 2018, team: "U17" },
     { year: 2022, team: "Elite" },
@@ -23,14 +23,14 @@ test("Zeitstrahl: ein Abschnitt pro Jahr, Jahre ohne Turnier als eine Lücke", (
   assert.deepEqual(
     timeline.map(({ from, to, gap }) => [from, to, gap]),
     [
-      [2018, 2018, false],
-      [2019, 2021, true],
-      [2022, 2022, false],
       [2023, 2023, false],
+      [2022, 2022, false],
+      [2019, 2021, true],
+      [2018, 2018, false],
     ],
   );
-  assert.equal(timeline[2].elite.length, 1);
-  assert.equal(timeline[2].youth.length, 1);
+  assert.equal(timeline[1].elite.length, 1);
+  assert.equal(timeline[1].youth.length, 1);
 });
 
 test("kein Turnier geht im Zeitstrahl verloren", () => {

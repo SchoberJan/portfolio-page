@@ -1847,7 +1847,7 @@ ol {
   display: none;
 }
 
-/* Zugeklappt zeigt der senkrechte Zeitstrahl nur die ersten drei Abschnitte bis zur ersten WM */
+/* Zugeklappt zeigt der senkrechte Zeitstrahl nur die drei neusten Jahre */
 .timeline--collapsed .timeline__year:nth-child(n + 4) {
   display: none;
 }
@@ -1909,18 +1909,13 @@ ol {
   color: var(--color-text-muted);
 }
 
-.timeline__place,
-.timeline__win {
-  display: block;
-}
-
 .timeline__place {
+  display: block;
   color: var(--color-text-muted);
 }
 
-/* Die drei Weltmeisterschaften und die beiden Turniersiege */
-.timeline__event--highlight .timeline__name,
-.timeline__win {
+/* Die drei Weltmeisterschaften mit der Elite */
+.timeline__event--highlight .timeline__name {
   color: var(--color-accent);
 }
 

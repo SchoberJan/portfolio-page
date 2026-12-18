@@ -1,25 +1,11 @@
 [
   { "year": 2018, "event": "EM", "place": "Correggio", "country": "Italien", "team": "U17" },
-  {
-    "year": 2022,
-    "event": "Alpencup",
-    "place": "Wimmis",
-    "country": "Schweiz",
-    "team": "U23",
-    "win": "4:2 gegen Deutschland"
-  },
+  { "year": 2022, "event": "Alpencup", "place": "Wimmis", "country": "Schweiz", "team": "U23" },
   { "year": 2022, "event": "WM", "place": "San Juan", "country": "Argentinien", "team": "Elite" },
   { "year": 2023, "event": "EM", "place": "Paredes", "country": "Portugal", "team": "U23" },
   { "year": 2023, "event": "EM", "place": "Sant Sadurní d'Anoia", "country": "Spanien", "team": "Elite" },
   { "year": 2024, "event": "Coupe des Nations", "place": "Montreux", "country": "Schweiz", "team": "Elite" },
-  {
-    "year": 2024,
-    "event": "Alpencup",
-    "place": "Wimmis",
-    "country": "Schweiz",
-    "team": "U23",
-    "win": "5:2 gegen Deutschland"
-  },
+  { "year": 2024, "event": "Alpencup", "place": "Wimmis", "country": "Schweiz", "team": "U23" },
   { "year": 2024, "event": "WM", "place": "Novara", "country": "Italien", "team": "Elite" },
   { "year": 2025, "event": "EM", "place": "Paredes", "country": "Portugal", "team": "Elite" },
   { "year": 2026, "event": "Coupe des Nations", "place": "Montreux", "country": "Schweiz", "team": "Elite" },

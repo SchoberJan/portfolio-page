@@ -3,7 +3,7 @@ const HOME_COUNTRY = "Schweiz";
 
 /**
  * Zeitstrahl aus den Turnieren: ein Abschnitt pro Jahr, getrennt nach Elite und Nachwuchs.
- * Aufeinanderfolgende Jahre ohne Turnier fasst er zu einer Lücke zusammen.
+ * Aufeinanderfolgende Jahre ohne Turnier fasst er zu einer Lücke zusammen. Das neuste Jahr steht vorne.
  */
 export function buildTimeline(tournaments) {
   const years = tournaments.map((tournament) => tournament.year);
@@ -23,7 +23,7 @@ export function buildTimeline(tournaments) {
       youth: ofYear.filter((tournament) => tournament.team !== "Elite"),
     });
   }
-  return timeline;
+  return timeline.reverse();
 }
 
 function createElement(tag, className, text = "") {
@@ -33,7 +33,7 @@ function createElement(tag, className, text = "") {
   return element;
 }
 
-function renderEvent({ event, place, country, team, win }) {
+function renderEvent({ event, place, country, team }) {
   const item = createElement("li", "timeline__event");
   if (event === "WM" && team === "Elite") item.classList.add("timeline__event--highlight");
   const where = country === HOME_COUNTRY ? place : `${place}, ${country}`;
@@ -44,10 +44,6 @@ function renderEvent({ event, place, country, team, win }) {
     createElement("span", `timeline__team timeline__team--${team === "Elite" ? "elite" : "youth"}`, team),
   );
   item.append(title, createElement("span", "timeline__place", where));
-  if (win) {
-    item.classList.add("timeline__event--highlight");
-    item.append(createElement("span", "timeline__win", `Turniersieg, ${win}`));
-  }
   return item;
 }
 
