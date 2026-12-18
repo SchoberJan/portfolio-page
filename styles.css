@@ -489,7 +489,13 @@ ol {
 }
 
 /* Auf dem Handy volle Breite, damit die drei Symbole gemeinsam in der Zeile darunter stehen */
-.landing__actions > .button {
+.landing__actions,
+.closing__actions {
+  justify-content: center;
+}
+
+.landing__actions > .button,
+.closing__actions > .button {
   flex: 1 0 100%;
 }
 
@@ -2169,8 +2175,9 @@ ol {
 .social-link[data-tooltip]::after {
   position: absolute;
   top: calc(100% + var(--space-xs));
-  left: 0;
+  left: 50%;
   z-index: 1;
+  translate: -50% 0;
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -2241,11 +2248,6 @@ ol {
   gap: var(--space-sm);
 }
 
-/* Die Symbole stehen am rechten Rand: Hinweis nach links öffnen, sonst ragt er über die Seite */
-.closing__actions .social-link::after {
-  right: 0;
-  left: auto;
-}
 
 /* Abschluss von «Mein Setup»: erst alles gesehen, dann die Einladung zum Kontakt */
 .about__outro {
@@ -2498,7 +2500,13 @@ select.field__input {
    ========================================================================== */
 
 @media (min-width: 768px) {
-  .landing__actions > .button {
+  .landing__actions,
+  .closing__actions {
+    justify-content: flex-start;
+  }
+
+  .landing__actions > .button,
+  .closing__actions > .button {
     flex: none;
   }
 
@@ -2573,6 +2581,13 @@ select.field__input {
   .closing__inner {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
+  }
+
+  /* Hier stehen die Symbole am rechten Rand: Hinweis nach links öffnen, sonst ragt er über die Seite */
+  .closing__actions .social-link::after {
+    right: 0;
+    left: auto;
+    translate: none;
   }
 
   /* Die beiden Duelle nutzen die volle Breite nebeneinander */
