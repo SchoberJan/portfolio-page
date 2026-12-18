@@ -42,16 +42,23 @@ export function initScrollSpy() {
   // Breite und Lage der Links ändern sich mit Schrift, Breakpoint und Fenstergrösse
   new ResizeObserver(placeMarker).observe(list);
 
-  // Aktiv ist der letzte Abschnitt, der die Mitte schon erreicht hat. So stimmt es auch nach einem
-  // Sprung ans Seitenende, wo der Abschluss ohne Menüpunkt die Mitte kreuzt.
-  const observer = new IntersectionObserver(
-    () => {
-      const middle = innerHeight / 2;
-      const current = sections.findLast((section) => section.getBoundingClientRect().top <= middle) ?? sections[0];
-      setActive(current.id);
-    },
-    { rootMargin: "-50% 0px -50% 0px" },
-  );
+  // Aktiv ist der letzte Abschnitt, der die Mitte schon erreicht hat. Am Seitenende ist es der
+  // letzte Abschnitt: Der Kontakt ist zu kurz, um die Mitte je zu erreichen.
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const middle = innerHeight / 2;
+    const current = atEnd
+      ? sections.at(-1)
+      : (sections.findLast((section) => section.getBoundingClientRect().top <= middle) ?? sections[0]);
+    setActive(current.id);
+  };
+  const schedule = () => {
+    frame ||= requestAnimationFrame(update);
+  };
 
-  for (const section of sections) observer.observe(section);
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  update();
 }

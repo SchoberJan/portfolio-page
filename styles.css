@@ -2224,6 +2224,7 @@ ol {
 /* Abschluss der Seite: Satz links, alle Wege zum Kontakt rechts */
 .closing {
   padding-block: var(--space-xl) var(--space-section);
+  scroll-margin-top: var(--header-height);
 }
 
 .closing__inner {
