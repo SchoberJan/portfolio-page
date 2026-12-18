@@ -2395,6 +2395,14 @@ body:has(.contact[open]) {
   border-color: var(--color-text-faint);
 }
 
+/* Automatisch ausgefüllte Felder färbt der Browser hellgelb. Die Fläche lässt sich nur mit
+   einem Schatten nach innen überdecken, die Schrift nur mit text-fill-color. */
+.field__input:-webkit-autofill {
+  box-shadow: inset 0 0 0 100vmax var(--color-bg);
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+}
+
 .field__input--area {
   min-height: 8rem;
   resize: vertical;

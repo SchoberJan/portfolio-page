@@ -291,8 +291,13 @@ function render(d3, canvas, tooltip, rows, animate) {
     tooltip.hidden = true;
   };
 
-  // Touch: pointerleave kommt direkt nach dem Tippen, dort schliesst erst blur den Tooltip
+  // Touch: pointerleave kommt direkt nach dem Tippen, dort schliesst erst blur den Tooltip.
+  // Safari auf dem iPhone gibt den Fokus beim Tippen nicht zuverlässig weiter; dann bliebe die
+  // vorher getippte Runde hervorgehoben, während der Tooltip schon die neue zeigt.
   rounds
+    .on("pointerdown", function (event) {
+      if (event.pointerType !== "mouse") this.focus();
+    })
     .on("pointerenter focus", showTooltip)
     .on("pointerleave", (event) => event.pointerType === "mouse" && hideTooltip())
     .on("blur", hideTooltip);
