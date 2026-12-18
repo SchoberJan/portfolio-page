@@ -60,7 +60,7 @@ function renderSection({ from, to, gap, elite, youth }) {
   return section;
 }
 
-/** Turniere mit der Nationalmannschaft aus data/rollhockey.json als Zeitstrahl bei „Mein Setup“. */
+/** Turniere mit der Nationalmannschaft aus data/rollhockey.json als Zeitstrahl bei „Über mich“. */
 export async function initRollhockey() {
   const root = document.querySelector("[data-tournaments]");
   if (!root) return;

@@ -13,7 +13,7 @@ Die Website stellt Jan Schober als Junior Finance & Power BI Specialist, Wirtsch
 | Abschnitt | Inhalt |
 |---|---|
 | **Home** | Name, drei Fakten zu Beruf, Studium und Sport, Links zu LinkedIn, Lebenslauf und Kontakt |
-| **Mein Setup** | Klickbares F1-Auto mit vier Bereichen (Beruf, Studium, Ausbildung, Sport) und Zeitstrahl der Turniere mit der Nationalmannschaft |
+| **Über mich** | Klickbares F1-Auto mit vier Bereichen (Beruf, Studium, Ausbildung, Sport) und Zeitstrahl der Turniere mit der Nationalmannschaft |
 | **F1-Dashboard** | Eigenes Projekt mit Live-Streifen, Rennkalender, Countdown, Streckenkarte, Punktediagramm und Teamduell |
 | **Kontakt** | Abschluss mit Kontaktformular, LinkedIn und Lebenslauf; das Formular öffnet sich als Dialog von überall auf der Seite |
 
@@ -60,7 +60,7 @@ Die Website ist vollständig statisch und läuft direkt im Browser:
 Alle Features sind sofort verfügbar:
 
 - Kurzprofil, LinkedIn und Lebenslauf als PDF → **Home**
-- Beruf, Studium, Ausbildung und Rollhockey → Punkte am Auto bei **Mein Setup**
+- Beruf, Studium, Ausbildung und Rollhockey → Punkte am Auto bei **Über mich**
 - Live-Streifen, Rennkalender, Diagramm und Teamduell → **F1-Dashboard**
 - Nachricht schreiben → Button **Kontaktiere mich**
 
@@ -87,7 +87,7 @@ portfolio-page/
 │   ├── circuit-map.js             # Streckenform des gewählten Rennens
 │   ├── f1-chart.js                # Punktediagramm mit D3.js und Teamduell
 │   ├── f1-telemetry.js            # Live-Streifen im F1-Abschnitt
-│   ├── car-explorer.js            # Klickbares Auto bei «Mein Setup»
+│   ├── car-explorer.js            # Klickbares Auto bei «Über mich»
 │   ├── rollhockey.js              # Zeitstrahl aus data/rollhockey.json
 │   ├── contact.js                 # Kontaktformular im Dialog
 │   ├── contact-validation.js      # Prüfregeln fürs Kontaktformular
