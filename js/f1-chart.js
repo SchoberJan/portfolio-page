@@ -320,6 +320,7 @@ export function initF1Chart(after = Promise.resolve()) {
   const canvas = root.querySelector("[data-canvas]");
   const tooltip = root.querySelector("[data-tooltip]");
   const summary = root.querySelector("[data-summary]");
+  const sprintCount = root.querySelector("[data-sprint-count]");
   const headToHead = root.querySelector("[data-head-to-head]");
   const duelNames = headToHead.querySelectorAll(".head-to-head__name");
   // Ein Klick auf einen Namen hebt seine Balken in beiden Duellen hervor, ein zweiter löst es wieder
@@ -500,6 +501,8 @@ export function initF1Chart(after = Promise.resolve()) {
     }
 
     title.textContent = `Fahrerübersicht ${races[0].season}`;
+    // Wer die Formel 1 nicht kennt, soll sehen, dass Sprints nur an manchen Wochenenden stattfinden
+    sprintCount.textContent = `· ${loadedRaces.filter((race) => race.Sprint).length} von ${loadedRaces.length} Wochenenden`;
     select.replaceChildren(
       ...standings.map(({ Driver }) => {
         const option = document.createElement("option");

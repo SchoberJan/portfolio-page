@@ -1183,6 +1183,7 @@ ol {
 
 .driver-chart__legend {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-xs);
   margin-top: var(--space-lg);
   font-size: var(--fs-sm);
@@ -1223,6 +1224,11 @@ ol {
 
 .driver-chart__legend-item--sprint::before {
   background-color: var(--color-chart-sprint);
+}
+
+.driver-chart__legend-note {
+  font-weight: 400;
+  color: var(--color-text-muted);
 }
 
 .driver-chart__canvas {
