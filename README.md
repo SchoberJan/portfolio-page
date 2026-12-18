@@ -12,7 +12,7 @@ Die Website stellt Jan Schober als Junior Finance & Power BI Specialist, Wirtsch
 
 | Abschnitt | Inhalt |
 |---|---|
-| **Home** | Name, Kurzprofil, LinkedIn und Kontakt |
+| **Home** | Name, drei Fakten zu Beruf, Studium und Sport, Links zu LinkedIn, Lebenslauf und Kontakt |
 | **Mein Setup** | Klickbares F1-Auto mit vier Bereichen (Beruf, Studium, Ausbildung, Sport) und Zeitstrahl der Turniere mit der Nationalmannschaft |
 | **Interessen** | F1-Auswertung mit Live-Streifen, Rennkalender, Countdown, Streckenkarte, Punktediagramm und Teamduell |
 | **Kontakt** | Kontaktformular als Dialog, erreichbar von überall auf der Seite |
@@ -59,7 +59,7 @@ Die Website ist vollständig statisch und läuft direkt im Browser:
 
 Alle Features sind sofort verfügbar:
 
-- Kurzprofil, LinkedIn und Kontakt → **Home**
+- Kurzprofil, LinkedIn und Lebenslauf als PDF → **Home**
 - Beruf, Studium, Ausbildung und Rollhockey → Punkte am Auto bei **Mein Setup**
 - Live-Streifen, Rennkalender, Diagramm und Teamduell → **Interessen**
 - Nachricht schreiben → Button **Kontaktiere mich**
@@ -148,7 +148,7 @@ Die Seite ist statisch und hat keinen Server, deshalb geht **keine E-Mail raus**
 
 ## Lebenslauf
 
-`docs/cv-jan-schober.pdf` ist eine öffentliche Fassung meines Lebenslaufs. Weil das Repository und die Seite für alle sichtbar sind, habe ich persönliche Daten herausgenommen: Adresse, Geburtsdatum, Telefonnummer, E-Mail-Adresse und die Kontaktdaten meiner Referenz. Die Referenz gibt es auf Anfrage.
+`docs/cv-jan-schober.pdf` ist eine öffentliche Fassung meines Lebenslaufs, verlinkt über das Dokument-Symbol im Startbereich. Weil das Repository und die Seite für alle sichtbar sind, habe ich persönliche Daten herausgenommen: Adresse, Geburtsdatum, Telefonnummer, E-Mail-Adresse und die Kontaktdaten meiner Referenz. Die Referenz gibt es auf Anfrage.
 
 ---
 
