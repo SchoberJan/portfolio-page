@@ -42,8 +42,8 @@
         <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
           <ul class="site-nav__list">
             <li><a class="site-nav__link" href="#home">Home</a></li>
-            <li><a class="site-nav__link" href="#about">Über mich</a></li>
-            <li><a class="site-nav__link" href="#interests">Interessen</a></li>
+            <li><a class="site-nav__link" href="#about">Mein Setup</a></li>
+            <li><a class="site-nav__link" href="#dashboard">F1-Dashboard</a></li>
           </ul>
         </nav>
       </div>
@@ -693,16 +693,18 @@
 
       <section
         class="section section--data"
-        id="interests"
-        aria-labelledby="interests-title"
+        id="dashboard"
+        aria-labelledby="dashboard-title"
       >
         <div class="container">
-          <h2 class="section__title" id="interests-title">
-            Was mich begeistert
+          <h2 class="section__title" id="dashboard-title">
+            Projekt: F1-Live-Dashboard
           </h2>
           <p class="section__text">
-            In der Formel 1 fallen Höchstleistung und Datenanalyse zusammen.
-            Hier läuft die aktuelle Saison live mit.
+            Die laufende Formel-1-Saison live von der Jolpica-F1-API: Wertung,
+            Rennen, Sprints und Qualifying kombiniert, das Punktediagramm mit
+            D3.js gezeichnet. Antworten bleiben mit Ablaufzeit im localStorage,
+            lange Ergebnislisten lädt das Dashboard seitenweise.
           </p>
 
           <!-- Leere Werte zeigen ein Skelett in Zeilenhöhe, bis die API antwortet -->

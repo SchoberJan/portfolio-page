@@ -14,7 +14,7 @@ Die Website stellt Jan Schober als Junior Finance & Power BI Specialist, Wirtsch
 |---|---|
 | **Home** | Name, drei Fakten zu Beruf, Studium und Sport, Links zu LinkedIn, Lebenslauf und Kontakt |
 | **Mein Setup** | Klickbares F1-Auto mit vier Bereichen (Beruf, Studium, Ausbildung, Sport) und Zeitstrahl der Turniere mit der Nationalmannschaft |
-| **Interessen** | F1-Auswertung mit Live-Streifen, Rennkalender, Countdown, Streckenkarte, Punktediagramm und Teamduell |
+| **F1-Dashboard** | Eigenes Projekt mit Live-Streifen, Rennkalender, Countdown, Streckenkarte, Punktediagramm und Teamduell |
 | **Kontakt** | Kontaktformular als Dialog, erreichbar von überall auf der Seite |
 
 ---
@@ -61,7 +61,7 @@ Alle Features sind sofort verfügbar:
 
 - Kurzprofil, LinkedIn und Lebenslauf als PDF → **Home**
 - Beruf, Studium, Ausbildung und Rollhockey → Punkte am Auto bei **Mein Setup**
-- Live-Streifen, Rennkalender, Diagramm und Teamduell → **Interessen**
+- Live-Streifen, Rennkalender, Diagramm und Teamduell → **F1-Dashboard**
 - Nachricht schreiben → Button **Kontaktiere mich**
 
 > Die F1-Daten kommen live von der API und werden im Browser zwischengespeichert. Kein Login nötig.
@@ -203,11 +203,7 @@ GitHub Pages läuft auf Linux → Dateinamen sind **case-sensitive**. Alle Datei
 ## Autor
 
 **Jan Schober**  
-Student BSc Wirtschaftsinformatik – Berner Fachhochschule (BFH)  
-Junior Finance & Power BI Specialist – Fabromont AG  
-Rollhockey – SC Thunerstern & Schweizer Nationalmannschaft
-
-[LinkedIn](https://www.linkedin.com/in/jan-schober2002/)
+Student BSc Wirtschaftsinformatik – Berner Fachhochschule (BFH)
 
 ---
 

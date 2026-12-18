@@ -1026,7 +1026,8 @@ ol {
 .countdown__track svg {
   display: block;
   width: 100%;
-  max-height: 18rem;
+  /* Auf flachen Bildschirmen bleibt neben der Karte Platz für Rennliste und Countdown */
+  max-height: min(18rem, 40vh);
   overflow: visible;
 }
 

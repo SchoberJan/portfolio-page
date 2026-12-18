@@ -61,7 +61,7 @@ export function formatScale(zoom) {
 }
 
 /**
- * Macht das F1-Auto bei „Über mich“ klickbar. Ohne Auswahl steht das ganze Auto gross da.
+ * Macht das F1-Auto bei „Mein Setup“ klickbar. Ohne Auswahl steht das ganze Auto gross da.
  * Ein Bauteil zeigt es als Einzelheit wie auf einem Bauplan, sein Text erscheint daneben;
  * ein erneuter Klick oder Escape führt zurück zum ganzen Auto.
  */
