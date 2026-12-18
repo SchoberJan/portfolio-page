@@ -2182,14 +2182,15 @@ ol {
   white-space: nowrap;
   pointer-events: none;
   /* Erst nach kurzem Verweilen, damit blosses Überfahren nichts aufblitzen lässt */
-  animation: tooltip-in 150ms 400ms var(--ease-out) both;
+  animation: tooltip-in 150ms 250ms var(--ease-out) both;
 }
 
 .social-link[data-tooltip]:focus-visible::after {
   content: attr(data-tooltip);
 }
 
-@media (hover: hover) {
+/* any-hover: Laptops mit Touchscreen melden sonst «kein Hover», obwohl eine Maus da ist */
+@media (any-hover: hover) {
   .social-link[data-tooltip]:hover::after {
     content: attr(data-tooltip);
   }
