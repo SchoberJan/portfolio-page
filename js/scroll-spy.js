@@ -2,7 +2,7 @@ const ACTIVE_CLASS = "site-nav__link--active";
 const MARKER_CLASS = "site-nav__list--marked";
 
 /**
- * Markiert den Navigationslink des Abschnitts, der gerade die Bildschirmmitte kreuzt.
+ * Markiert den Navigationslink des Abschnitts, der gerade die Bildschirmmitte kreuzt oder zuletzt gekreuzt hat.
  */
 export function initScrollSpy() {
   const links = [...document.querySelectorAll(".site-nav__link[href^='#']")];
@@ -42,11 +42,13 @@ export function initScrollSpy() {
   // Breite und Lage der Links ändern sich mit Schrift, Breakpoint und Fenstergrösse
   new ResizeObserver(placeMarker).observe(list);
 
+  // Aktiv ist der letzte Abschnitt, der die Mitte schon erreicht hat. So stimmt es auch nach einem
+  // Sprung ans Seitenende, wo der Abschluss ohne Menüpunkt die Mitte kreuzt.
   const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      }
+    () => {
+      const middle = innerHeight / 2;
+      const current = sections.findLast((section) => section.getBoundingClientRect().top <= middle) ?? sections[0];
+      setActive(current.id);
     },
     { rootMargin: "-50% 0px -50% 0px" },
   );
