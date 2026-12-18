@@ -75,7 +75,7 @@ portfolio-page/
 ├── data/
 │   └── rollhockey.json            # Turniere mit der Nationalmannschaft
 ├── docs/
-│   └── cv-jan-schober.pdf         # Öffentliche Fassung des Lebenslaufs
+│   └── CV_Jan_Schober.pdf         # Öffentliche Fassung des Lebenslaufs
 ├── images/
 │   ├── blueprint.svg              # Bauplan im Hintergrund
 │   └── favicon.svg                # Favicon
@@ -148,7 +148,7 @@ Die Seite ist statisch und hat keinen Server, deshalb geht **keine E-Mail raus**
 
 ## Lebenslauf
 
-`docs/cv-jan-schober.pdf` ist eine öffentliche Fassung meines Lebenslaufs, verlinkt über das Dokument-Symbol im Startbereich. Weil das Repository und die Seite für alle sichtbar sind, habe ich persönliche Daten herausgenommen: Adresse, Geburtsdatum, Telefonnummer, E-Mail-Adresse und die Kontaktdaten meiner Referenz. Die Referenz gibt es auf Anfrage.
+`docs/CV_Jan_Schober.pdf` ist eine öffentliche Fassung meines Lebenslaufs, verlinkt über das Dokument-Symbol im Startbereich. Weil das Repository und die Seite für alle sichtbar sind, habe ich persönliche Daten herausgenommen: Adresse, Geburtsdatum, Telefonnummer, E-Mail-Adresse und die Kontaktdaten meiner Referenz. Die Referenz gibt es auf Anfrage.
 
 ---
 
