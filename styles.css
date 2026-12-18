@@ -818,7 +818,8 @@ ol {
   overflow-wrap: anywhere;
 }
 
-.race-list__toggle {
+.race-list__toggle,
+.tournaments__toggle {
   margin-top: var(--space-xs);
   padding: var(--space-xs) var(--space-sm);
   font-size: var(--fs-sm);
@@ -826,7 +827,8 @@ ol {
   color: var(--color-accent);
 }
 
-.race-list__toggle::after {
+.race-list__toggle::after,
+.tournaments__toggle::after {
   content: "";
   display: inline-block;
   width: 0.4em;
@@ -837,11 +839,13 @@ ol {
   transform: translateY(-0.15em) rotate(45deg);
 }
 
-.race-list__toggle[aria-expanded="true"]::after {
+.race-list__toggle[aria-expanded="true"]::after,
+.tournaments__toggle[aria-expanded="true"]::after {
   transform: translateY(0.1em) rotate(-135deg);
 }
 
-.race-list__toggle:hover {
+.race-list__toggle:hover,
+.tournaments__toggle:hover {
   color: var(--color-accent-hover);
   text-decoration: underline;
 }
@@ -1379,6 +1383,31 @@ ol {
   background-color: var(--color-chart-teammate);
 }
 
+.head-to-head__name {
+  min-height: 2.75rem;
+  transition: color var(--transition);
+}
+
+.head-to-head__name:hover {
+  color: var(--color-accent);
+}
+
+/* Ist ein Name gewählt, tritt der andere zurück und seine Balken mit ihm */
+.head-to-head:has([aria-pressed="true"]) .head-to-head__name[aria-pressed="false"] {
+  color: var(--color-text-muted);
+}
+
+.head-to-head[data-highlight="driver"] .duel__part--teammate,
+.head-to-head[data-highlight="teammate"] .duel__part--driver {
+  opacity: 0.35;
+}
+
+.head-to-head[data-highlight="driver"] .duel__part--driver,
+.head-to-head[data-highlight="teammate"] .duel__part--teammate {
+  scale: 1 1.5;
+  filter: brightness(1.15);
+}
+
 .duel__label {
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
@@ -1788,6 +1817,11 @@ ol {
   display: none;
 }
 
+/* Zugeklappt zeigt der senkrechte Zeitstrahl nur die ersten drei Abschnitte bis zur ersten WM */
+.timeline--collapsed .timeline__year:nth-child(n + 4) {
+  display: none;
+}
+
 /* Die Achse und der Strich bei jeder Jahreszahl sind Hintergründe, damit die Turniere frei
    in die zweite Spalte fliessen. In Lücken ist die Achse gestrichelt. */
 .timeline__year {
@@ -1896,7 +1930,14 @@ ol {
     grid-auto-columns: minmax(0, 1fr);
   }
 
+  /* Waagrecht passt alles auf einen Blick, darum hier immer ganz aufgeklappt */
+  .tournaments__toggle {
+    display: none;
+  }
+
+  .timeline--collapsed .timeline__year:nth-child(n + 4),
   .timeline__year {
+    display: grid;
     grid-row: 1 / -1;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
@@ -2107,6 +2148,11 @@ ol {
   align-items: center;
   gap: var(--space-md) var(--space-lg);
   margin-top: var(--space-xl);
+}
+
+.about__outro .section__text {
+  max-width: none;
+  margin-top: 0;
 }
 
 /* Solange der Dialog offen ist, scrollt die Seite dahinter nicht mit */

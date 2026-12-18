@@ -316,6 +316,17 @@ export function initF1Chart(after = Promise.resolve()) {
   const tooltip = root.querySelector("[data-tooltip]");
   const summary = root.querySelector("[data-summary]");
   const headToHead = root.querySelector("[data-head-to-head]");
+  const duelNames = headToHead.querySelectorAll(".head-to-head__name");
+  // Ein Klick auf einen Namen hebt seine Balken in beiden Duellen hervor, ein zweiter löst es wieder
+  const highlightSide = (side) => {
+    headToHead.dataset.highlight = side ?? "";
+    for (const name of duelNames) name.setAttribute("aria-pressed", String(name.dataset.h2h === side));
+  };
+  for (const name of duelNames) {
+    name.addEventListener("click", () =>
+      highlightSide(name.getAttribute("aria-pressed") === "true" ? null : name.dataset.h2h),
+    );
+  }
 
   let d3;
   let standings;
@@ -361,6 +372,7 @@ export function initF1Chart(after = Promise.resolve()) {
     const teammate = findTeammate(season.race, driverId);
     headToHead.hidden = !teammate;
     if (!teammate) return;
+    highlightSide(null);
 
     const field = (name) => headToHead.querySelector(`[data-h2h="${name}"]`);
     field("driver").textContent = driverName;

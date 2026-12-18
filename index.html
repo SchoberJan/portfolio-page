@@ -497,6 +497,16 @@
           <p class="tournaments__status" data-tournaments-status>
             Turniere werden geladen …
           </p>
+          <button
+            class="tournaments__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="tournament-years"
+            data-tournaments-toggle
+            hidden
+          >
+            Alle Turniere anzeigen
+          </button>
         </div>
 
         <div class="container about__outro">
@@ -861,14 +871,18 @@
                   <span data-h2h="teammate-note"></span>
                 </p>
                 <div class="head-to-head__names">
-                  <span
+                  <button
                     class="head-to-head__name head-to-head__name--driver"
+                    type="button"
+                    aria-pressed="false"
                     data-h2h="driver"
-                  ></span>
-                  <span
+                  ></button>
+                  <button
                     class="head-to-head__name head-to-head__name--teammate"
+                    type="button"
+                    aria-pressed="false"
                     data-h2h="teammate"
-                  ></span>
+                  ></button>
                 </div>
                 <div class="duel" data-duel="qualifying">
                   <div class="duel__averages">

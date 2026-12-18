@@ -82,9 +82,20 @@ export async function initRollhockey() {
       return label;
     });
     const years = createElement("ol", "timeline__years");
+    years.id = "tournament-years";
     years.append(...timeline.map(renderSection));
+    // Zugeklappt blendet das CSS unterhalb von 1024px alles nach den ersten Jahren aus
+    chart.classList.add("timeline--collapsed");
     chart.append(...laneLabels, years);
     status.replaceWith(chart);
+
+    const toggle = root.querySelector("[data-tournaments-toggle]");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const expanded = chart.classList.toggle("timeline--collapsed") === false;
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "Weniger anzeigen" : "Alle Turniere anzeigen";
+    });
   } catch {
     status.textContent = "Die Turniere lassen sich gerade nicht laden.";
   }
