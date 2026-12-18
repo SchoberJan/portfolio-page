@@ -33,6 +33,14 @@ test("Zeitstrahl: ein Abschnitt pro Jahr, neustes zuerst, Jahre ohne Turnier als
   assert.equal(timeline[1].youth.length, 1);
 });
 
+test("im selben Jahr steht das spätere Turnier vorne", () => {
+  const [year] = buildTimeline([
+    { year: 2026, event: "Coupe des Nations", team: "Elite" },
+    { year: 2026, event: "WM", team: "Elite" },
+  ]);
+  assert.deepEqual(year.elite.map(({ event }) => event), ["WM", "Coupe des Nations"]);
+});
+
 test("kein Turnier geht im Zeitstrahl verloren", () => {
   const count = buildTimeline(tournaments).reduce((sum, { elite, youth }) => sum + elite.length + youth.length, 0);
   assert.equal(count, tournaments.length);

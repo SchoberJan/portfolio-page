@@ -2160,6 +2160,48 @@ ol {
   color: var(--color-accent);
 }
 
+/* Kurzer Hinweis unter dem Symbol, wohin es führt. Ohne content entsteht kein Kasten: unsichtbar
+   würde er auf schmalen Bildschirmen sonst seitlich über die Seite ragen. */
+.social-link[data-tooltip] {
+  position: relative;
+}
+
+.social-link[data-tooltip]::after {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  z-index: 1;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  pointer-events: none;
+  /* Erst nach kurzem Verweilen, damit blosses Überfahren nichts aufblitzen lässt */
+  animation: tooltip-in 150ms 400ms var(--ease-out) both;
+}
+
+.social-link[data-tooltip]:focus-visible::after {
+  content: attr(data-tooltip);
+}
+
+@media (hover: hover) {
+  .social-link[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+  }
+}
+
+/* Nur Einblenden, keine Bewegung: passt auch bei reduzierter Bewegung */
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .social-link__icon {
   width: 1.25rem;
   height: 1.25rem;

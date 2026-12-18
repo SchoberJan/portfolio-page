@@ -3,13 +3,14 @@ const HOME_COUNTRY = "Schweiz";
 
 /**
  * Zeitstrahl aus den Turnieren: ein Abschnitt pro Jahr, getrennt nach Elite und Nachwuchs.
- * Aufeinanderfolgende Jahre ohne Turnier fasst er zu einer Lücke zusammen. Das neuste Jahr steht vorne.
+ * Aufeinanderfolgende Jahre ohne Turnier fasst er zu einer Lücke zusammen.
+ * Die Daten sind chronologisch; im Zeitstrahl steht das Neuste vorne, auch innerhalb eines Jahres.
  */
 export function buildTimeline(tournaments) {
   const years = tournaments.map((tournament) => tournament.year);
   const timeline = [];
   for (let year = Math.min(...years); year <= Math.max(...years); year++) {
-    const ofYear = tournaments.filter((tournament) => tournament.year === year);
+    const ofYear = tournaments.filter((tournament) => tournament.year === year).reverse();
     const previous = timeline.at(-1);
     if (!ofYear.length && previous?.gap) {
       previous.to = year;
