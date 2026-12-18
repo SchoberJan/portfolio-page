@@ -15,7 +15,7 @@ Die Website stellt Jan Schober als Junior Finance & Power BI Specialist, Wirtsch
 | **Home** | Name, drei Fakten zu Beruf, Studium und Sport, Links zu LinkedIn, Lebenslauf und Kontakt |
 | **Mein Setup** | Klickbares F1-Auto mit vier Bereichen (Beruf, Studium, Ausbildung, Sport) und Zeitstrahl der Turniere mit der Nationalmannschaft |
 | **F1-Dashboard** | Eigenes Projekt mit Live-Streifen, Rennkalender, Countdown, Streckenkarte, Punktediagramm und Teamduell |
-| **Kontakt** | Kontaktformular als Dialog, erreichbar von überall auf der Seite |
+| **Kontakt** | Abschluss mit Kontaktformular, LinkedIn und Lebenslauf; das Formular öffnet sich als Dialog von überall auf der Seite |
 
 ---
 

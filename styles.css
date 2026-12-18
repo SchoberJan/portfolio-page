@@ -2207,6 +2207,45 @@ ol {
   height: 1.25rem;
 }
 
+/* Abschluss der Seite: Satz links, alle Wege zum Kontakt rechts */
+.closing {
+  padding-block: var(--space-xl) var(--space-section);
+}
+
+.closing__inner {
+  display: grid;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.closing__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: var(--lh-tight);
+}
+
+.closing__text {
+  max-width: 40rem;
+  margin-top: var(--space-sm);
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Die Symbole stehen am rechten Rand: Hinweis nach links öffnen, sonst ragt er über die Seite */
+.closing__actions .social-link::after {
+  right: 0;
+  left: auto;
+}
+
 /* Abschluss von «Mein Setup»: erst alles gesehen, dann die Einladung zum Kontakt */
 .about__outro {
   display: flex;
@@ -2528,6 +2567,11 @@ select.field__input {
 @media (min-width: 1024px) {
   :root {
     --fs-display: min(6rem, 5.4vw);
+  }
+
+  .closing__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
   }
 
   /* Die beiden Duelle nutzen die volle Breite nebeneinander */
